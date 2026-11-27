@@ -3,27 +3,211 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>chw3021</title>
-    <!-- Ownership only — do not load ads on this redirect page. -->
+    <title>chw3021 — RPGSkills and open projects</title>
+    <meta
+      name="description"
+      content="Official GitHub Pages hub for chw3021. RPGSkills is a free Minecraft RPG plugin with classes, skills, monsters, and docs maintained on the project site."
+    />
     <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
-    <meta http-equiv="refresh" content="0; url=https://chw3021.github.io/rpgskills-site/" />
-    <link rel="canonical" href="https://chw3021.github.io/rpgskills-site/" />
+    <link rel="canonical" href="https://chw3021.github.io/" />
     <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0c12;
+        --card: #151a27;
+        --text: #e8ebf3;
+        --muted: #9aa3b8;
+        --accent: #3ecf8e;
+        --border: #242b3d;
+      }
+      * {
+        box-sizing: border-box;
+      }
       body {
-        margin: 2rem;
-        font-family: system-ui, sans-serif;
-        background: #0a0c12;
-        color: #e8ebf3;
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background: radial-gradient(1200px 600px at 20% -10%, #1a2438 0%, var(--bg) 55%);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      main {
+        width: min(48rem, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 2.5rem 0 4rem;
+      }
+      h1 {
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        line-height: 1.2;
+        margin: 0 0 0.75rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 2rem 0 0.75rem;
+      }
+      p,
+      li {
+        color: var(--muted);
       }
       a {
-        color: #3ecf8e;
+        color: var(--accent);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem 1.35rem;
+        margin: 1rem 0;
+      }
+      .card h2 {
+        margin-top: 0;
+        color: var(--text);
+      }
+      .links {
+        display: grid;
+        gap: 0.65rem;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .links a {
+        display: block;
+        padding: 0.7rem 0.9rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        text-decoration: none;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .links a:hover {
+        border-color: rgba(62, 207, 142, 0.5);
+        color: var(--accent);
+      }
+      .links span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin-top: 0.2rem;
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 0.7rem 1.1rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #062016;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      footer {
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.9rem;
+        color: var(--muted);
       }
     </style>
   </head>
   <body>
-    <p>
-      RPGSkills site:
-      <a href="https://chw3021.github.io/rpgskills-site/">chw3021.github.io/rpgskills-site</a>
-    </p>
+    <main>
+      <h1>chw3021 project hub</h1>
+      <p>
+        This is the public GitHub Pages root for developer <strong>chw3021</strong>. The main
+        product documented here is <strong>RPGSkills</strong>, a free Minecraft RPG plugin for
+        Paper and Spigot with classes, skill trees, custom monsters, quests, raids, and parties.
+      </p>
+      <p>
+        Guides, installation steps, class and skill references, the monster encyclopedia, community
+        boards, and download links are maintained on the official project site. This hub exists so
+        visitors and search crawlers can find the maintained documentation from the domain root.
+      </p>
+
+      <p>
+        <a class="cta" href="https://chw3021.github.io/rpgskills-site/">Open RPGSkills docs →</a>
+      </p>
+
+      <section class="card">
+        <h2>What RPGSkills offers</h2>
+        <ul>
+          <li>32 playable classes across archetypes and roles, each with its own skill tree</li>
+          <li>Custom monsters with biome scaling, field bosses, and raid content</li>
+          <li>Weapon and armor crafting, elemental upgrades, quests, and party tools</li>
+          <li>Separate plugin JARs for Minecraft / Spigot API lines 26.3, 26.2, and 26.1.2</li>
+          <li>English and Korean UI on the documentation site, plus community Q&amp;A boards</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Start here</h2>
+        <ul class="links">
+          <li>
+            <a href="https://chw3021.github.io/rpgskills-site/">
+              Official documentation site
+              <span>Overview, lore, features, and getting started</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://chw3021.github.io/rpgskills-site/installation/">
+              Installation guide
+              <span>Server requirements, JAR choice, resource pack, first commands</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://chw3021.github.io/rpgskills-site/download/">
+              Download
+              <span>Latest JARs from GitHub Releases and optional resource pack</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://chw3021.github.io/rpgskills-site/updates/">
+              Updates &amp; changelog
+              <span>Curated release notes and site maintenance history</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://chw3021.github.io/rpgskills-site/classes/">
+              Class guide
+              <span>All 32 classes, recommended gear, and skill trees</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://chw3021.github.io/rpgskills-site/support/">
+              Support &amp; FAQ
+              <span>Commands, troubleshooting, and how to report issues</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://chw3021.github.io/rpgskills-site/privacy/">
+              Privacy policy
+              <span>Cookies, community sign-in, and advertising disclosures</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Maintenance</h2>
+        <p>
+          RPGSkills releases are published on
+          <a href="https://github.com/chw3021/rpgskills-releases/releases">GitHub Releases</a>
+          and mirrored on Spigot, CurseForge, Modrinth, and KoreaMinecraft. The documentation site
+          is updated when Minecraft API lines, install steps, class data, or support guidance
+          change. Latest documented plugin line at the time of this hub update:
+          <strong>RPGSkills v1.0.24</strong> (November 2026) with Minecraft 26.3 support.
+        </p>
+        <p>
+          Hub page last reviewed: <strong>27 November 2026</strong>. For gameplay details, always
+          prefer the documentation site over this short summary.
+        </p>
+      </section>
+
+      <footer>
+        © 2026 chw3021 ·
+        <a href="https://chw3021.github.io/rpgskills-site/">rpgskills-site</a>
+        ·
+        <a href="https://chw3021.github.io/ads.txt">ads.txt</a>
+        ·
+        <a href="https://chw3021.github.io/rpgskills-site/privacy/">Privacy</a>
+      </footer>
+    </main>
   </body>
 </html>
