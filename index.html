@@ -36,9 +36,27 @@
           <a href="https://chw3021.github.io/choice-game/">선택지 게임</a>
         </div>
       </div>
-      <a class="door-visual" href="./posts/rpgskills/">
-        <img src="https://chw3021.github.io/rpgskills-site/hero-battle.png" alt="RPGSkills 일러스트" />
-      </a>
+      <div class="carousel" data-carousel>
+        <a class="slide is-on" href="https://chw3021.github.io/rpgskills-site/">
+          <img src="https://chw3021.github.io/rpgskills-site/hero-battle.png" alt="RPGSkills 메인 일러스트" />
+          <span class="slide-name">RPGSkills</span>
+        </a>
+        <a class="slide" href="https://chw3021.github.io/survivor-arena/">
+          <img src="https://raw.githubusercontent.com/chw3021/survivor-arena/main/assets/ui/menu_bg_simple.jpg" alt="Survivor Arena 메뉴" />
+          <span class="slide-name">Survivor Arena</span>
+        </a>
+        <a class="slide" href="https://chw3021.github.io/CompanyDefense/">
+          <img src="https://raw.githubusercontent.com/chw3021/CompanyDefense/main/docs/screenshots/title.png" alt="컴퍼니 디펜스 타이틀" />
+          <span class="slide-name">컴퍼니 디펜스</span>
+        </a>
+        <a class="slide" href="https://chw3021.github.io/choice-game/">
+          <img src="https://raw.githubusercontent.com/chw3021/choice-game/main/src/assets/art/title.jpg" alt="선택지 게임 타이틀" />
+          <span class="slide-name">선택지 게임</span>
+        </a>
+        <button type="button" class="car-btn car-prev" aria-label="이전 화면">‹</button>
+        <button type="button" class="car-btn car-next" aria-label="다음 화면">›</button>
+        <div class="dots"></div>
+      </div>
     </section>
     <div class="frame">
       <div class="feed">
@@ -86,5 +104,48 @@
         </section>
       </aside>
     </div>
+    <script>
+      const root = document.querySelector("[data-carousel]");
+      const slides = Array.from(root.querySelectorAll(".slide"));
+      const dots = root.querySelector(".dots");
+      let index = 0;
+      let timer = 0;
+
+      function show(next) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle("is-on", i === index));
+        Array.from(dots.children).forEach((dot, i) => {
+          dot.setAttribute("aria-current", i === index ? "true" : "false");
+        });
+      }
+
+      function start() {
+        window.clearInterval(timer);
+        timer = window.setInterval(() => show(index + 1), 4500);
+      }
+
+      slides.forEach((slide, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", slide.querySelector(".slide-name").textContent);
+        dot.addEventListener("click", () => {
+          show(i);
+          start();
+        });
+        dots.appendChild(dot);
+      });
+
+      root.querySelector(".car-next").addEventListener("click", () => {
+        show(index + 1);
+        start();
+      });
+      root.querySelector(".car-prev").addEventListener("click", () => {
+        show(index - 1);
+        start();
+      });
+      show(0);
+      start();
+    </script>
   </body>
 </html>
