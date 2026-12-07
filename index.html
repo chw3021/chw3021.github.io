@@ -13,130 +13,223 @@
     <style>
       :root {
         color-scheme: light;
-        --bg: #f3efe4;
-        --card: #faf7f0;
-        --text: #2c291f;
-        --muted: #5e584c;
-        --dim: #857e70;
-        --line: #d8d1c2;
-        --accent: #3d6b28;
+        --ink: #1c1914;
+        --bg: #efe8d8;
+        --card: #faf6ee;
+        --muted: #5c564b;
+        --dim: #8a8274;
+        --line: #d9d0be;
+        --moss: #3d6b28;
+        --arena: #9a3b2f;
+        --office: #2a5f8a;
+        --choice: #6a4a12;
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: "Segoe UI", "Pretendard", sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.7;
+        font-family: "Segoe UI", Pretendard, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 1px 1px, rgba(28, 25, 20, 0.06) 1px, transparent 0) 0 0 / 18px 18px,
+          var(--bg);
+        line-height: 1.65;
       }
-      main {
-        width: min(44rem, calc(100% - 2rem));
-        margin: 0 auto;
-        padding: 2.75rem 0 4rem;
+      a { color: inherit; }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 6vw;
+        background: var(--ink);
+        color: #f6f1e6;
+      }
+      .mark {
+        font-weight: 750;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+      }
+      .top nav { display: flex; gap: 1rem; font-size: 0.88rem; }
+      .top a { color: #f6f1e6; text-decoration: none; }
+      .top a:hover { text-decoration: underline; }
+      .wrap { width: min(68rem, calc(100% - 8vw)); margin: 0 auto; padding: 2.5rem 0 4rem; }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr;
+        gap: 1.5rem;
+        align-items: end;
+        margin-bottom: 1.75rem;
       }
       h1 {
-        font-size: clamp(1.8rem, 4vw, 2.3rem);
-        line-height: 1.2;
-        margin: 0 0 0.4rem;
+        margin: 0;
+        font-size: clamp(2.4rem, 6vw, 4.4rem);
+        line-height: 0.95;
+        letter-spacing: -0.045em;
       }
-      h2 {
-        font-size: 1.2rem;
-        margin: 0 0 0.45rem;
+      .hero p { margin: 0.9rem 0 0; max-width: 38rem; color: var(--muted); }
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
       }
-      .lede, .note, article p { color: var(--muted); }
-      .byline {
-        margin: 0 0 1.5rem;
-        color: var(--dim);
-        font-size: 0.92rem;
-      }
-      article {
+      .fact {
         background: var(--card);
         border: 1px solid var(--line);
-        padding: 1.15rem 1.25rem 1.25rem;
-        margin: 0.85rem 0;
+        padding: 0.75rem 0.85rem;
       }
-      article p:last-child { margin-bottom: 0; }
-      a { color: var(--accent); }
-      .links { margin: 0.8rem 0 0; padding: 0; list-style: none; }
-      .links li { margin: 0.2rem 0; }
+      .fact b { display: block; font-size: 1.35rem; letter-spacing: -0.03em; }
+      .fact span { color: var(--dim); font-size: 0.78rem; }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 0.85rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 1.2rem 1.25rem 1.3rem;
+        min-height: 100%;
+        box-shadow: 6px 6px 0 rgba(28, 25, 20, 0.06);
+      }
+      .card--wide { grid-column: 1 / -1; }
+      .kicker {
+        margin: 0 0 0.35rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .card h2 { margin: 0 0 0.55rem; font-size: 1.55rem; letter-spacing: -0.03em; }
+      .card p { margin: 0; color: var(--muted); }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+      .actions a {
+        display: inline-block;
+        padding: 0.4rem 0.7rem;
+        border: 1px solid currentColor;
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 650;
+      }
+      .actions a:hover { background: var(--ink); color: #f6f1e6; border-color: var(--ink); }
+      .moss { color: var(--moss); }
+      .arena { color: var(--arena); }
+      .office { color: var(--office); }
+      .choice { color: var(--choice); }
+      .bar { height: 6px; margin: -1.2rem -1.25rem 1rem; }
+      .bar.moss { background: var(--moss); }
+      .bar.arena { background: var(--arena); }
+      .bar.office { background: var(--office); }
+      .bar.choice { background: var(--choice); }
       footer {
-        margin-top: 2.2rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        margin-top: 1.4rem;
         color: var(--dim);
         font-size: 0.9rem;
+      }
+      footer a { color: var(--moss); }
+      @media (max-width: 800px) {
+        .hero, .grid { grid-template-columns: 1fr; }
+        .card--wide { grid-column: auto; }
+        .top { padding: 0.85rem 1rem; }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>chw3021</h1>
-      <p class="byline">GitHub Pages에 올려 둔 공개 작업 · 2026년 12월 7일 정리</p>
-      <p class="lede">
-        이 주소는 개별 프로젝트 사이트의 대문입니다. 플러그인 문서와 브라우저에서 플레이할 수 있는 게임을
-        저장소마다 따로 배포하고, 여기서 무엇인지만 짧게 적어둡니다. 각 사이트의 본문은 아래 링크로 들어가면 됩니다.
-      </p>
+    <header class="top">
+      <a class="mark" href="https://chw3021.github.io/">chw3021</a>
+      <nav>
+        <a href="#rpgskills">RPGSkills</a>
+        <a href="#arena">Arena</a>
+        <a href="#defense">디펜스</a>
+        <a href="#choice">선택지</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <h1>공개해서<br />브라우저로<br />여는 작업.</h1>
+          <p>
+            플러그인 문서와 웹에서 바로 실행되는 게임을 이 도메인 아래에 따로 배포합니다.
+            각 사이트의 본문은 카드 링크로 들어가면 됩니다. 이 대문에는 광고 스크립트를 넣지 않습니다.
+          </p>
+        </div>
+        <div class="facts" aria-label="요약">
+          <div class="fact"><b>4</b><span>이 페이지에 올린 작업</span></div>
+          <div class="fact"><b>2026</b><span>최근 정리</span></div>
+          <div class="fact"><b>KR · EN</b><span>RPGSkills 문서</span></div>
+          <div class="fact"><b>Web</b><span>게임 세 개는 브라우저 실행</span></div>
+        </div>
+      </section>
 
-      <article>
-        <h2>RPGSkills</h2>
-        <p>
-          Paper와 Spigot용 마인크래프트 RPG 플러그인입니다. 직업 32개, 스킬 트리, 커스텀 몬스터, 제작, 레이드, 파티를
-          다루고, 서버에 넣는 JAR는 마인크래프트 26.3, 26.2, 26.1.2용으로 나뉩니다. 설치 순서, 직업 선택, 명령어,
-          변경 기록은 문서 사이트에 한국어와 영어로 유지합니다.
-        </p>
-        <ul class="links">
-          <li><a href="https://chw3021.github.io/rpgskills-site/">문서 사이트</a></li>
-          <li><a href="https://chw3021.github.io/rpgskills-site/installation/">설치</a></li>
-          <li><a href="https://chw3021.github.io/rpgskills-site/guides/">가이드</a></li>
-          <li><a href="https://chw3021.github.io/rpgskills-site/download/">다운로드</a></li>
-        </ul>
-      </article>
+      <section class="grid">
+        <article class="card card--wide" id="rpgskills">
+          <div class="bar moss"></div>
+          <p class="kicker moss">Minecraft plugin</p>
+          <h2>RPGSkills</h2>
+          <p>
+            Paper와 Spigot용 RPG 플러그인입니다. 직업 32개, 스킬 트리, 커스텀 몬스터, 제작, 레이드, 파티를 다루고,
+            JAR는 마인크래프트 26.3, 26.2, 26.1.2용으로 나뉩니다. 설치, 직업 선택, 명령어, 변경 기록은 문서 사이트에
+            한국어와 영어로 유지합니다.
+          </p>
+          <div class="actions moss">
+            <a href="https://chw3021.github.io/rpgskills-site/">문서 사이트</a>
+            <a href="https://chw3021.github.io/rpgskills-site/installation/">설치</a>
+            <a href="https://chw3021.github.io/rpgskills-site/guides/">가이드</a>
+            <a href="https://chw3021.github.io/rpgskills-site/download/">다운로드</a>
+          </div>
+        </article>
 
-      <article>
-        <h2>Survivor Arena</h2>
-        <p>
-          Godot 4.7로 만든 서바이벌 프로토타입입니다. WASD로 움직이고 방향키로 공격하며, 대시와 무기 전환이 있습니다.
-          Steam용 PC 빌드를 목표로 하고, 지금은 GitHub Pages에서 웹 플레이 테스트와 설계 문서를 같이 둡니다.
-        </p>
-        <ul class="links">
-          <li><a href="https://chw3021.github.io/survivor-arena/">소개</a></li>
-          <li><a href="https://chw3021.github.io/survivor-arena/play.html">웹에서 플레이</a></li>
-          <li><a href="https://chw3021.github.io/survivor-arena/docs/">설계 문서</a></li>
-        </ul>
-      </article>
+        <article class="card" id="arena">
+          <div class="bar arena"></div>
+          <p class="kicker arena">Godot 4.7</p>
+          <h2>Survivor Arena</h2>
+          <p>
+            서바이벌 프로토타입입니다. WASD로 이동하고 방향키로 공격하며, 대시와 무기 전환이 있습니다.
+            Steam용 PC 빌드를 목표로 하고, 지금은 웹 플레이 테스트와 설계 문서를 같이 둡니다.
+          </p>
+          <div class="actions arena">
+            <a href="https://chw3021.github.io/survivor-arena/">소개</a>
+            <a href="https://chw3021.github.io/survivor-arena/play.html">플레이</a>
+            <a href="https://chw3021.github.io/survivor-arena/docs/">설계 문서</a>
+          </div>
+        </article>
 
-      <article>
-        <h2>컴퍼니 디펜스</h2>
-        <p>
-          몰려오는 사무기기로부터 회사를 지키는 모바일 디펜스 게임입니다. 인사·개발·영업 직원을 책상에 배치하고,
-          같은 직원끼리 합쳐 승진시키며 프린터와 팩스 같은 적을 막습니다. 직원마다 스킬이 있고, 보스를 잡으면 유물로
-          특수 직원을 뽑을 수 있습니다. 웹 빌드로 브라우저에서 열어 볼 수 있습니다.
-        </p>
-        <ul class="links">
-          <li><a href="https://chw3021.github.io/CompanyDefense/">브라우저에서 열기</a></li>
-        </ul>
-      </article>
+        <article class="card" id="defense">
+          <div class="bar office"></div>
+          <p class="kicker office">Mobile defense</p>
+          <h2>컴퍼니 디펜스</h2>
+          <p>
+            몰려오는 사무기기로부터 회사를 지키는 디펜스 게임입니다. 직원을 책상에 배치하고 같은 직원끼리 합쳐
+            승진시키며, 보스를 잡으면 유물로 특수 직원을 뽑습니다.
+          </p>
+          <div class="actions office">
+            <a href="https://chw3021.github.io/CompanyDefense/">브라우저에서 열기</a>
+          </div>
+        </article>
 
-      <article>
-        <h2>선택지 게임</h2>
-        <p>
-          선택지로 진행하는 게임의 웹 버전입니다. iOS와 Android를 함께 보는 프로젝트이고, 이 주소에는 브라우저에서
-          실행되는 빌드를 올려 두었습니다.
-        </p>
-        <ul class="links">
-          <li><a href="https://chw3021.github.io/choice-game/">브라우저에서 열기</a></li>
-        </ul>
-      </article>
-
-      <p class="note">
-        소스와 이슈는 <a href="https://github.com/chw3021">GitHub의 chw3021</a>에 있습니다.
-        RPGSkills 문서 사이트의 쿠키·로그인·광고 안내는
-        <a href="https://chw3021.github.io/rpgskills-site/privacy/">개인정보 처리방침</a>에 적혀 있습니다.
-        이 대문에는 광고 스크립트를 넣지 않습니다.
-      </p>
+        <article class="card" id="choice">
+          <div class="bar choice"></div>
+          <p class="kicker choice">Choice game</p>
+          <h2>선택지 게임</h2>
+          <p>
+            선택지로 진행하는 게임의 웹 버전입니다. iOS와 Android를 함께 보는 프로젝트이고, 이 주소에는
+            브라우저에서 실행되는 빌드를 올려 두었습니다.
+          </p>
+          <div class="actions choice">
+            <a href="https://chw3021.github.io/choice-game/">브라우저에서 열기</a>
+          </div>
+        </article>
+      </section>
 
       <footer>
-        © 2026 chw3021 ·
+        <span>© 2026 chw3021</span>
+        <a href="https://github.com/chw3021">GitHub</a>
+        <a href="https://chw3021.github.io/rpgskills-site/privacy/">개인정보 처리방침</a>
         <a href="https://chw3021.github.io/ads.txt">ads.txt</a>
       </footer>
     </main>
