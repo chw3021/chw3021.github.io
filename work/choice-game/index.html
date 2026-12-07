@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>선택지 게임 — chw3021</title>
+    <meta name="description" content="선택지로 진행하는 게임의 웹 빌드입니다. iOS, Android, 웹을 함께 보는 프로젝트입니다." />
+    <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
+    <link rel="canonical" href="https://chw3021.github.io/work/choice-game/" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="mark" href="../../">chw3021</a>
+      <nav>
+        <a href="../rpgskills/">RPGSkills</a>
+        <a href="../survivor-arena/">Arena</a>
+        <a href="../company-defense/">디펜스</a>
+      </nav>
+    </header>
+    <main>
+      <p class="crumb"><a href="../../">작업</a> / 선택지 게임</p>
+      <div class="hero">
+        <span class="icon choice" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h12v4H6zM6 14h5v4H6zM13 14h5v4h-5z"/></svg></span>
+        <div>
+          <h1>선택지 게임</h1>
+          <ul class="tags">
+            <li>선택지</li>
+            <li>iOS · Android · Web</li>
+            <li>웹 빌드</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="about">개요</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="facts">형태</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="open">여는 곳</button>
+      </div>
+      <section class="panel" data-panel="about">
+        <h2>어떤 게임인가</h2>
+        <p>글을 읽고 선택지를 고르며 진행하는 게임입니다. 모바일과 웹을 같이 보는 프로젝트이고, 이 도메인에는 브라우저에서 실행되는 빌드를 올려 두었습니다.</p>
+        <p>스토리 세부와 엔딩 목록은 게임 안에 있습니다. 이 페이지는 그 빌드로 들어가는 설명만 둡니다.</p>
+      </section>
+      <section class="panel" data-panel="facts" hidden>
+        <h2>올려 둔 것</h2>
+        <table class="specs">
+          <tr><th>진행</th><td>선택지</td></tr>
+          <tr><th>대상</th><td>iOS, Android, 웹</td></tr>
+          <tr><th>이 주소</th><td>웹 빌드. 앱 스토어 설치는 따로입니다.</td></tr>
+        </table>
+      </section>
+      <section class="panel" data-panel="open" hidden>
+        <h2>브라우저에서 실행</h2>
+        <p>페이지를 열면 웹 빌드가 바로 시작됩니다.</p>
+        <div class="actions">
+          <a href="https://chw3021.github.io/choice-game/">게임 열기</a>
+          <a class="ghost" href="https://github.com/chw3021/choice-game">저장소</a>
+        </div>
+      </section>
+      <section class="more">
+        <h2>다른 작업</h2>
+        <ul>
+          <li><a href="../rpgskills/">RPGSkills</a></li>
+          <li><a href="../survivor-arena/">Survivor Arena</a></li>
+          <li><a href="../company-defense/">컴퍼니 디펜스</a></li>
+        </ul>
+      </section>
+      <footer>
+        <a href="../../">대문</a>
+        <a href="https://github.com/chw3021/choice-game">저장소</a>
+      </footer>
+    </main>
+    <script>
+      const tabs = document.querySelectorAll("[data-tab]");
+      const panels = document.querySelectorAll("[data-panel]");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-tab");
+          tabs.forEach((item) => item.setAttribute("aria-selected", item === tab ? "true" : "false"));
+          panels.forEach((panel) => {
+            panel.hidden = panel.getAttribute("data-panel") !== id;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

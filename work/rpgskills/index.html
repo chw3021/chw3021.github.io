@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPGSkills — chw3021</title>
+    <meta name="description" content="RPGSkills는 Paper와 Spigot용 마인크래프트 RPG 플러그인입니다. 문서 사이트에서 설치, 직업, 스킬, 다운로드를 볼 수 있습니다." />
+    <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
+    <link rel="canonical" href="https://chw3021.github.io/work/rpgskills/" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="mark" href="../../">chw3021</a>
+      <nav>
+        <a href="../survivor-arena/">Arena</a>
+        <a href="../company-defense/">디펜스</a>
+        <a href="../choice-game/">선택지</a>
+      </nav>
+    </header>
+    <main>
+      <p class="crumb"><a href="../../">작업</a> / RPGSkills</p>
+      <div class="hero">
+        <span class="icon moss" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3M8 12h8M8 16h5"/></svg></span>
+        <div>
+          <h1>RPGSkills</h1>
+          <ul class="tags">
+            <li>Minecraft</li>
+            <li>Paper · Spigot</li>
+            <li>문서 사이트</li>
+            <li>한국어 · English</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="about">개요</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="facts">구성</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="open">여는 곳</button>
+      </div>
+      <section class="panel" data-panel="about">
+        <h2>무엇을 하는 플러그인인가</h2>
+        <p>Paper와 Spigot 서버에 넣는 RPG 플러그인입니다. 직업, 스킬 트리, 커스텀 몬스터, 제작, 레이드, 파티가 들어 있습니다. 서버 버전마다 JAR가 따로 있고, 26.3, 26.2, 26.1.2를 지원합니다.</p>
+        <p>플레이 방법과 운영 순서는 문서 사이트에 모아 둡니다. 첫 한 시간, 직업 고르는 법, 서버에 올리는 법이 가이드로 있고, 직업·스킬·몬스터 페이지가 본문입니다.</p>
+      </section>
+      <section class="panel" data-panel="facts" hidden>
+        <h2>문서에 있는 기준</h2>
+        <table class="specs">
+          <tr><th>서버</th><td>Paper 또는 Spigot</td></tr>
+          <tr><th>마인크래프트</th><td>26.3, 26.2, 26.1.2. 버전마다 JAR가 다릅니다.</td></tr>
+          <tr><th>직업</th><td>계열 8개, 역할 4개, 모두 32개</td></tr>
+          <tr><th>문서 언어</th><td>한국어, English</td></tr>
+          <tr><th>그 밖</th><td>스킬 계산기, 변경 기록, 커뮤니티 게시판, 개인정보 처리방침</td></tr>
+        </table>
+      </section>
+      <section class="panel" data-panel="open" hidden>
+        <h2>어디서 보면 되는가</h2>
+        <p>광고와 본문은 문서 사이트에 있습니다. 이 소개 페이지는 그쪽으로 보내는 입구입니다.</p>
+        <div class="actions">
+          <a href="https://chw3021.github.io/rpgskills-site/">문서 사이트</a>
+          <a class="ghost" href="https://chw3021.github.io/rpgskills-site/installation/">설치</a>
+          <a class="ghost" href="https://chw3021.github.io/rpgskills-site/guides/">가이드</a>
+          <a class="ghost" href="https://chw3021.github.io/rpgskills-site/download/">다운로드</a>
+        </div>
+      </section>
+      <section class="more">
+        <h2>다른 작업</h2>
+        <ul>
+          <li><a href="../survivor-arena/">Survivor Arena</a></li>
+          <li><a href="../company-defense/">컴퍼니 디펜스</a></li>
+          <li><a href="../choice-game/">선택지 게임</a></li>
+        </ul>
+      </section>
+      <footer>
+        <a href="../../">대문</a>
+        <a href="https://github.com/chw3021">GitHub</a>
+        <a href="https://chw3021.github.io/rpgskills-site/privacy/">개인정보 처리방침</a>
+      </footer>
+    </main>
+    <script>
+      const tabs = document.querySelectorAll("[data-tab]");
+      const panels = document.querySelectorAll("[data-panel]");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("data-tab");
+          tabs.forEach((item) => item.setAttribute("aria-selected", item === tab ? "true" : "false"));
+          panels.forEach((panel) => {
+            panel.hidden = panel.getAttribute("data-panel") !== id;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
