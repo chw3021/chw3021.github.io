@@ -3,13 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>chw3021 작업 기록</title>
-    <meta name="description" content="chw3021이 공개한 플러그인과 게임을 날짜와 함께 적는 블로그입니다." />
+    <title>RPGSkills 설치 도우미와 웹 게임 공략 | chw3021 작업 기록</title>
+    <meta name="description" content="Paper·Spigot 서버에 맞는 RPGSkills 파일을 찾고, 스킬 피해 계산 예시와 웹 게임 세 편의 플레이 방법을 확인하세요." />
     <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
     <link rel="canonical" href="https://chw3021.github.io/" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" href="./style.css" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8908159420491951" crossorigin="anonymous"></script>
   </head>
   <body>
     <header class="top">
@@ -23,17 +22,14 @@
     </header>
     <section class="door">
       <div class="door-copy">
-        <p class="meta">작업 기록</p>
-        <h1>브라우저로 여는 플러그인과 게임</h1>
-        <p>
-          이 도메인에 올려 둔 공개 작업을 날짜순으로 적습니다.
-          왼쪽 글은 설명이고, 칩을 누르면 문서나 게임으로 바로 갑니다.
-        </p>
+        <p class="meta">chw3021 · 플러그인과 웹 게임</p>
+        <h1>RPGSkills 설치와 플레이 가이드</h1>
+        <p>서버를 처음 연다면 아래에서 설치 파일을 찾으세요. 이미 플레이 중이라면 직업별 스킬 계수와 몬스터의 등장 조건을 확인할 수 있습니다.</p>
         <div class="door-links">
           <a href="https://chw3021.github.io/rpgskills-site/">RPGSkills 문서</a>
-          <a href="https://chw3021.github.io/survivor-arena/play.html">Arena 플레이</a>
-          <a href="https://chw3021.github.io/CompanyDefense/">컴퍼니 디펜스</a>
-          <a href="https://chw3021.github.io/choice-game/">선택지 게임</a>
+          <a href="/rpgskills-site/simulator/">스킬 계산기</a>
+          <a href="/rpgskills-site/monsters/">몬스터 도감</a>
+          <a href="#games">웹 게임 공략</a>
         </div>
       </div>
       <div class="carousel" data-carousel>
@@ -59,32 +55,63 @@
       </div>
     </section>
     <div class="frame">
-      <div class="feed">
-        <a class="post" href="./posts/survivor-arena/">
-          <p class="meta">2026.12.07 · 게임</p>
-          <h2>Survivor Arena를 브라우저에서 플레이하는 방법</h2>
-          <p>Godot 4.7 서바이벌 프로토타입입니다. 이동·공격 키와 웹 플레이, 설계 문서 주소를 적습니다.</p>
-        </a>
+      <main class="feed">
+        <section class="matcher" aria-labelledby="finder-title">
+          <p class="meta">서버 운영 · RPGSkills v1.0.24</p>
+          <h2 id="finder-title">내 서버에 맞는 설치 파일 찾기</h2>
+          <p>Paper 또는 Spigot에서 <code>/version</code>을 실행하고 Minecraft 버전을 확인하세요. 플러그인 버전이나 Java 버전과는 다릅니다.</p>
+          <div id="version-tool" hidden>
+            <label for="server-version">Minecraft 버전 또는 /version 결과 한 줄</label>
+            <input id="server-version" type="text" autocomplete="off" maxlength="300" placeholder="예) 26.2 또는 (MC: 26.2)" />
+            <p role="status" id="match">입력한 내용은 이 브라우저에서만 확인합니다.</p>
+          </div>
+          <table>
+            <thead><tr><th scope="col">서버 버전</th><th scope="col">플러그인 JAR</th><th scope="col">파일 선택</th></tr></thead>
+            <tbody>
+              <tr data-mc="26.3"><th scope="row">26.3</th><td>RPGskills-26.3.jar</td><td><a href="/rpgskills-site/download/?mc=26.3">26.3 다운로드</a></td></tr>
+              <tr data-mc="26.2"><th scope="row">26.2</th><td>RPGskills-26.2.jar</td><td><a href="/rpgskills-site/download/?mc=26.2">26.2 다운로드</a></td></tr>
+              <tr data-mc="26.1.2"><th scope="row">26.1.2</th><td>RPGskills-26.1.2.jar</td><td><a href="/rpgskills-site/download/?mc=26.1.2">26.1.2 다운로드</a></td></tr>
+            </tbody>
+          </table>
+          <p>서버를 종료하고 기존 데이터와 설정을 백업하세요. <code>plugins</code> 폴더에는 해당 버전의 JAR 하나만 두고 서버를 다시 시작하세요. 선택 사항인 리소스팩 ZIP은 클라이언트에 적용합니다.</p>
+          <p>시작 후 <code>/plugins</code>에 RPGSkills가 보이면 게임에서 <code>/rpg class</code>를 입력해 직업 선택 창을 확인하세요. 로딩에 실패하면 콘솔에서 RPGSkills가 처음 언급된 오류와 그 아래 원인부터 확인하세요.</p>
+          <a href="/rpgskills-site/installation/">설치 문제 해결</a> · <a href="/rpgskills-site/guides/running-a-server/">서버 운영 가이드</a> · <a href="/rpgskills-site/guides/first-hour/">첫 플레이 순서</a>
+        </section>
         <a class="post" href="./posts/rpgskills/">
-          <p class="meta">2026.11.13 · 플러그인</p>
-          <h2>RPGSkills 문서 사이트에 무엇을 올려 두었는가</h2>
-          <p>Paper·Spigot용 RPG 플러그인입니다. 직업 32개, 버전별 JAR, 가이드가 있는 위치를 정리합니다.</p>
+          <p class="meta">RPGSkills · 전투 실험</p>
+          <h2>검사 올려베기, 10레벨에서 20레벨로 올리면 얼마나 달라질까?</h2>
+          <p>공격력 10을 기준으로 한 타와 세 타의 피해를 구하고, 예상값이 전투 기록과 다를 때 확인할 항목을 짚어 봅니다.</p>
+        </a>
+        <h2 id="games">웹 게임 공략</h2>
+        <a class="post" href="./posts/survivor-arena/">
+          <p class="meta">Survivor Arena · 액션</p>
+          <h2>후퇴하며 사격하고 재장전 시간을 버는 법</h2>
+          <p>마우스 조준과 이동을 분리하고, 두 번째 무기를 얻은 뒤 탄창을 관리하는 연습입니다.</p>
         </a>
         <a class="post" href="./posts/company-defense/">
-          <p class="meta">2026.11.30 · 게임</p>
-          <h2>컴퍼니 디펜스에서 직원이 싸우는 방식</h2>
-          <p>책상 배치, 합체 승진, 보스 유물. 브라우저에서 여는 주소와 화면 네 장을 붙입니다.</p>
+          <p class="meta">컴퍼니 디펜스 · 전략</p>
+          <h2>승진하기 전에 확인할 사거리와 적의 특성</h2>
+          <p>노트북의 보호막부터 무한 야근의 보스까지, 같은 배치가 통하지 않는 이유를 살펴봅니다.</p>
         </a>
         <a class="post" href="./posts/choice-game/">
-          <p class="meta">2026.11.10 · 게임</p>
-          <h2>선택지 게임 웹 빌드를 이 도메인에 둔 이유</h2>
-          <p>선택지로 진행하는 게임입니다. 앱과 별도로 브라우저 빌드만 이 주소에 있습니다.</p>
+          <p class="meta">거암세의 음모 · 선택형 이야기</p>
+          <h2>판정에 필요한 주사위 눈 계산하기</h2>
+          <p>난이도와 숙련 보정이 성공 확률을 어떻게 바꾸는지 결말을 공개하지 않고 설명합니다.</p>
         </a>
-      </div>
+      </main>
       <aside class="side">
         <section class="box">
-          <h2>이 블로그</h2>
-          <p>공개해서 브라우저로 열 수 있는 작업만 적습니다. 출시 메모와 조작, 문서 위치를 글로 남깁니다.</p>
+          <h2>운영자 안내</h2>
+          <p>개발자 chw3021이 직접 만든 플러그인과 게임의 사용법을 정리합니다. 오류를 제보할 때는 프로젝트 이름과 버전, 재현 순서를 함께 적어 주세요.</p>
+        </section>
+        <section class="box">
+          <h2>RPGSkills 참고 자료</h2>
+          <ul>
+            <li><a href="/rpgskills-site/classes/">직업 32개 비교</a></li>
+            <li><a href="/rpgskills-site/skills/">스킬 조작법과 연계기</a></li>
+            <li><a href="/rpgskills-site/support/">명령어와 오류 제보</a></li>
+            <li><a href="/rpgskills-site/updates/">변경 기록</a></li>
+          </ul>
         </section>
         <section class="box">
           <h2>바로 실행</h2>
@@ -104,6 +131,7 @@
         </section>
       </aside>
     </div>
+    <script src="./version.js"></script>
     <script>
       const root = document.querySelector("[data-carousel]");
       const slides = Array.from(root.querySelectorAll(".slide"));
@@ -113,13 +141,17 @@
 
       function show(next) {
         index = (next + slides.length) % slides.length;
-        slides.forEach((slide, i) => slide.classList.toggle("is-on", i === index));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("is-on", i === index);
+          slide.inert = i !== index;
+        });
         Array.from(dots.children).forEach((dot, i) => {
           dot.setAttribute("aria-current", i === index ? "true" : "false");
         });
       }
 
       function start() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         window.clearInterval(timer);
         timer = window.setInterval(() => show(index + 1), 4500);
       }

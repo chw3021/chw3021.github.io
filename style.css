@@ -184,3 +184,42 @@ footer.note { margin-top: 1rem; color: var(--muted); font-size: 0.85rem; }
   .frame { grid-template-columns: 1fr; }
   .side { position: static; }
 }
+
+.feed { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.matcher {
+  padding: 1.2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.matcher h2, #games { margin: 0; font-size: 1.3rem; letter-spacing: -0.03em; }
+#games { margin-top: 1rem; }
+.matcher p { margin: 0.45rem 0 0.8rem; }
+.matcher label { display: block; font-weight: 600; font-size: 0.93rem; }
+.matcher input {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.7rem;
+  border: 1px solid #a6b3ac;
+  border-radius: 7px;
+  font: inherit;
+}
+#match { color: var(--accent); font-size: 0.9rem; overflow-wrap: anywhere; }
+.matcher th { width: auto; }
+.matcher td, .matcher th { padding: 0.45rem; }
+.matcher thead th { font-size: 0.88rem; }
+.matched { background: #e0f3e9; }
+.matched th { color: var(--accent); font-weight: 700; }
+code { overflow-wrap: anywhere; }
+.sheet, .matcher { word-break: keep-all; overflow-wrap: anywhere; }
+.sheet li + li { margin-top: 0.45rem; }
+.sheet ol, .sheet ul { padding-left: 1.4rem; }
+@media (max-width: 520px) {
+  .top { align-items: start; flex-direction: column; gap: 0.3rem; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .matcher, article.sheet { padding: 1rem; }
+  .matcher table { font-size: 0.85rem; }
+  .matcher td, .matcher th { padding: 0.45rem 0.2rem; }
+  .matcher td:last-child { white-space: nowrap; }
+  .sheet th { width: 5.5rem; }
+}

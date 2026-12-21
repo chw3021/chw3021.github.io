@@ -3,36 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RPGSkills 문서 사이트에 무엇을 올려 두었는가</title>
-    <meta name="description" content="Paper와 Spigot용 RPGSkills의 직업, 버전별 JAR, 가이드가 문서 사이트 어디에 있는지 정리합니다." />
+    <title>검사 올려베기, 10레벨에서 20레벨로 올리면 얼마나 달라질까? | chw3021 작업 기록</title>
+    <meta name="description" content="RPGSkills v1.0.24의 올려베기 계수를 직접 계산하고 3타 합계와 전투 기록을 비교하는 방법입니다." />
     <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
     <link rel="canonical" href="https://chw3021.github.io/posts/rpgskills/" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" href="../../style.css" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8908159420491951" crossorigin="anonymous"></script>
   </head>
   <body>
     <header class="top">
       <a class="mark" href="../../">chw3021 작업 기록</a>
-      <nav><a href="../survivor-arena/">다음 글</a></nav>
+      <nav><a href="../../">글 목록</a></nav>
     </header>
     <div class="frame">
       <article class="sheet">
-        <p class="meta">2026.11.13 · 플러그인</p>
-        <h1>RPGSkills 문서 사이트에 무엇을 올려 두었는가</h1>
-        <img class="cover" src="https://chw3021.github.io/rpgskills-site/hero-battle.png" alt="위더와 영웅들이 맞서는 일러스트" />
-        <p>RPGSkills는 Paper 또는 Spigot 서버에 넣는 마인크래프트 RPG 플러그인입니다. 직업, 스킬 트리, 커스텀 몬스터, 제작, 레이드, 파티가 들어 있습니다. 공개 다운로드는 버전별 JAR이고, 설명은 문서 사이트에 한국어와 영어로 유지합니다.</p>
-        <h2>서버에 넣는 파일</h2>
-        <p>마인크래프트 26.3, 26.2, 26.1.2는 JAR가 각각 다릅니다. 문서의 다운로드 페이지에서 서버 버전을 고른 뒤 그 파일을 plugins 폴더에 넣습니다. 다른 플러그인에 의존하지는 않습니다.</p>
+        <p class="meta">chw3021 · <time datetime="2026-12-21">2026.12.21</time> 수정</p>
+        <h1>검사 올려베기, 10레벨에서 20레벨로 올리면 얼마나 달라질까?</h1>
+        <p>공격력이 10인 검사가 올려베기에 포인트 10개를 더 투자하면 한 타의 예상 피해가 6.12에서 7.74로 늘어납니다. 세 타가 같은 대상에게 모두 맞는다면 증가량은 4.86입니다. 이 값은 RPGSkills v1.0.24 기본 설정에서 속성이나 대상의 방어 효과를 적용하기 전의 수치입니다.</p>
+        <h2>스킬 창에 표시된 3 × 계수 D 읽기</h2>
+        <p><a href="/rpgskills-site/classes/swordman/">검사</a>로 검을 들고 웅크린 채 우클릭하면 전방을 연속으로 공격합니다. <code>/rpg skill</code>에서 올려베기에 붙은 3은 타격 횟수, D는 공격력입니다. 먼저 한 타의 계수를 구한 뒤 실제로 맞은 횟수만큼 더해야 합니다.</p>
+        <p>계산기에서 기본 공격 단계에 해당하는 키는 <code>Rising.0_45_0_036</code>입니다. 같은 Rising으로 시작하는 다른 행은 별도 단계에 쓰이므로 한꺼번에 더하지 마세요. 이 행의 계산식은 <strong>0.45 × (1 + 스킬 레벨 × 0.036)</strong>입니다.</p>
         <table>
-          <tr><th>직업</th><td>계열 8개, 역할 4개, 합계 32개</td></tr>
-          <tr><th>문서</th><td>설치, 첫 한 시간, 직업 선택, 서버 운영, 변경 기록</td></tr>
-          <tr><th>그 밖</th><td>스킬 계산기, 몬스터 도감, 커뮤니티, 개인정보 처리방침</td></tr>
+          <thead><tr><th scope="col">스킬 레벨</th><th scope="col">계수</th><th scope="col">한 타</th><th scope="col">세 타</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10</th><td>0.612</td><td>6.12</td><td>18.36</td></tr>
+            <tr><th scope="row">20</th><td>0.774</td><td>7.74</td><td>23.22</td></tr>
+            <tr><th scope="row">50</th><td>1.26</td><td>12.60</td><td>37.80</td></tr>
+          </tbody>
         </table>
-        <h2>글보다 본문이 있는 곳</h2>
-        <p>이 글은 입구입니다. 직업 페이지와 스킬 표, 설치 순서는 문서 사이트에 있습니다.</p>
-        <p><a href="https://chw3021.github.io/rpgskills-site/">문서 사이트</a> · <a href="https://chw3021.github.io/rpgskills-site/installation/">설치</a> · <a href="https://chw3021.github.io/rpgskills-site/guides/">가이드</a> · <a href="https://chw3021.github.io/rpgskills-site/download/">다운로드</a></p>
-        <p class="note">관련 글: <a href="../company-defense/">컴퍼니 디펜스</a></p>
+        <p>20레벨이라도 두 타만 맞으면 15.48입니다. 10레벨에서 세 타를 모두 맞힌 18.36보다 작습니다. 움직이는 적에게 피해가 낮게 나왔다면 포인트를 더 쓰기 전에 적이 마지막 타격까지 검 앞에 남아 있는지 살펴보세요.</p>
+        <p><a href="/rpgskills-site/simulator/?class=swordman&amp;from=10&amp;level=20&amp;attack=10">같은 조건으로 계산기 열기</a></p>
+        <h2>서버에서 수치가 다를 때 확인하는 순서</h2>
+        <ol>
+          <li>실제로 쓸 검을 들고 <code>/rpg dam</code>으로 공격력을 확인합니다. 계산기에서 공격력 10을 그 값으로 바꾸세요.</li>
+          <li>같은 종류의 적 한 마리에게 연계기 없이 첫 동작만 사용합니다. <code>/rpg graph</code>에서 기존 기록과 섞이지 않았는지 확인하세요. <code>/rpg gclear</code>는 이전 기록을 지우므로 필요하다면 먼저 기록을 보관하세요.</li>
+          <li>장비와 파티 효과를 유지한 채 <code>/rpg element</code>로 속성 수치를 확인합니다. 비교 중에 무기나 적을 바꾸면 레벨의 영향만 분리하기 어렵습니다.</li>
+          <li>계속 차이가 나면 서버 운영자에게 <code>config.yml</code>의 <code>SkillCoefficients</code>에서 위 키를 변경했는지 문의하세요. 계산기는 서버의 설정 파일을 읽지 않습니다.</li>
+        </ol>
+        <p>다른 직업도 <a href="/rpgskills-site/classes/">직업 목록</a>에서 장비와 조작을 확인한 뒤 스킬 계산기로 이동할 수 있습니다. 계산기의 ‘—’는 해당 계수만으로 피해를 추정할 수 없다는 뜻입니다.</p>
       </article>
       <aside class="side">
         <section class="box">
@@ -41,6 +49,13 @@
             <li><a href="https://chw3021.github.io/rpgskills-site/classes/">직업 32개</a></li>
             <li><a href="https://chw3021.github.io/rpgskills-site/updates/">변경 기록</a></li>
             <li><a href="https://github.com/chw3021/rpgskills-releases/releases">릴리스</a></li>
+          </ul>
+        </section>
+        <section class="box">
+          <h2>운영 안내</h2>
+          <ul>
+            <li><a href="https://github.com/chw3021">개발자 GitHub</a></li>
+            <li><a href="/rpgskills-site/privacy/">개인정보 처리방침</a></li>
           </ul>
         </section>
       </aside>
