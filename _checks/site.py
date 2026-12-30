@@ -77,6 +77,9 @@ for lang in ("ko", "en"):
     for slug in REPOS.keys() - {"site"}:
         guide = pages[prefix + "posts/" + slug + "/"]
         assert prefix + "support/?project=" + slug in guide.values("href")
+    for page in (pages[prefix], support, pages[prefix + "posts/company-defense/"]):
+        company_links = [v for v in page.values("href") if v.startswith("/CompanyDefense")]
+        assert company_links and set(company_links) == {"/CompanyDefense/"}
     for page in (pages[prefix], support, pages[prefix + "posts/survivor-arena/"]):
         assert "/survivor-arena/" in page.values("href")
         assert "/survivor-arena/play.html" not in page.values("href")
