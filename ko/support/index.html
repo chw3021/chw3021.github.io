@@ -22,8 +22,8 @@
     <link rel="stylesheet" href="/home.css" />
     <meta name="referrer" content="no-referrer" />
     <link rel="stylesheet" href="/desk.css" />
-    <script defer src="/support.js"></script>
-    <script type="module" src="/ticket.js"></script>
+    <script defer src="/support.js?v=mail1"></script>
+    <script type="module" src="/ticket.js?v=mail1"></script>
   </head>
   <body>
     <a class="skip" href="#content">본문으로 건너뛰기</a>
@@ -121,7 +121,7 @@
           </details>
           <details id="report-help" data-project="site" data-terms="버그 오류 제안 피드백 문의 답변 조회 코드 비공개 github issue status contact ticket private code">
             <summary><span><small>홈페이지</small>비공개 문의에 달린 답변은 어디서 보나요?</span><svg aria-hidden="true" class="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
-            <div class="answer"><p>‘답변 조회’에 접수할 때 받은 비밀 코드를 붙여넣으세요. 다른 기기에서도 사용할 수 있어요. 이메일 알림은 발송하지 않으며 코드를 잃어버리면 복구할 수 없어요. 기존 공개 문의는 프로젝트를 고른 뒤 GitHub에서 확인하세요.</p><a href="#check">답변 조회 →</a></div>
+            <div class="answer"><p>‘답변 조회’에 접수할 때 받은 비밀 코드를 붙여넣으세요. 다른 기기에서도 사용할 수 있어요. 이메일을 입력했다면 첫 답변 등록 시 알림을 받아요. 분실한 코드는 복구할 수 없어요. 기존 공개 문의는 프로젝트를 고른 뒤 GitHub에서 확인하세요.</p><a href="#check">답변 조회 →</a></div>
           </details>
           <div id="empty" hidden>
             <strong>일치하는 도움말이 없어요.</strong>
@@ -162,7 +162,10 @@
                 <input id="system" maxlength="100" autocomplete="off" />
                 <label for="message">문의 내용</label>
                 <textarea id="message" rows="4" maxlength="2000" autocomplete="off"></textarea>
-                <div class="warning">이름, 이메일, 비밀번호, 서버 주소, 결제 정보는 입력하지 마세요.</div>
+                <label for="notify-email">답변 알림 이메일 (선택)</label>
+                <input type="email" id="notify-email" autocomplete="off" maxlength="254" spellcheck="false" autocapitalize="none" inputmode="email" placeholder="name@example.com" aria-describedby="notify-info" />
+                <p id="notify-info" class="hint">본인 이메일을 입력하면 첫 답변이 등록될 때 한 번만 알려드려요. 메일에 비밀 코드는 포함되지 않으니 따로 보관하세요.</p>
+                <div class="warning">문의 본문에는 이름, 이메일, 비밀번호, 서버 주소, 결제 정보를 적지 마세요.</div>
                 <p class="hint">문의 내용은 Firebase에 저장되며, 답변 조회에서 직접 삭제할 수 있어요. <a href="/rpgskills-site/ko/privacy/">개인정보 안내</a></p>
                 <button type="button" class="primary-btn" id="send">비공개 문의 등록 →</button>
                 <div role="status" id="feedback"></div>
@@ -179,7 +182,7 @@
               <label for="code">비밀 조회 코드</label>
               <input id="code" type="password" maxlength="72" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="접수할 때 받은 코드를 붙여넣으세요" />
               <button class="primary-btn" id="fetch" type="button">문의와 답변 조회 →</button>
-              <p id="lookup-note" class="hint">이메일 알림은 발송하지 않아요. 분실한 코드는 복구할 수 없어요.</p>
+              <p id="lookup-note" class="hint">알림 메일에는 조회 코드가 없어요. 분실한 코드는 복구할 수 없어요.</p>
               <div id="check-state" role="status"></div>
               <div id="receipt" hidden>
                 <strong>비밀 조회 코드를 보관하세요</strong>

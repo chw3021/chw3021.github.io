@@ -1,4 +1,4 @@
-import { client, describe, element, get, renderThread, state, t } from './desk.js';
+import { client, describe, element, get, renderThread, state, t } from './desk.js?v=mail1';
 
 const workspace = get('workspace');
 const status = get('admin-state');

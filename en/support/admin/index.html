@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="/home.css" />
     <meta name="referrer" content="no-referrer" />
     <link rel="stylesheet" href="/desk.css" />
-    <script type="module" src="/inbox.js"></script>
+    <script type="module" src="/inbox.js?v=mail1"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -58,7 +58,7 @@
               <div id="thread"></div>
               <label for="response">Your reply</label>
               <textarea id="response" maxlength="3000" rows="7" autocomplete="off"></textarea>
-              <p>Saving replaces any previous reply. The visitor can read it with their code.</p>
+              <p>The first reply triggers an email if requested. Editing replaces the previous reply without another notification.</p>
               <div class="desk-actions">
                 <button type="button" class="primary-btn" id="answer">Save reply</button>
                 <button type="button" class="soft-btn danger" id="erase">Delete request</button>

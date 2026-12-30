@@ -6,6 +6,7 @@
   const input = get('lookup');
   const message = get('message');
   const system = get('system');
+  const email = get('notify-email');
   const feedback = get('feedback');
   const filters = [...get('filters').querySelectorAll('button')];
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s._-]/g, '');
@@ -57,12 +58,13 @@
   }
 
   function choose(value, syncURL = true) {
-    if (active) drafts.set(active, { text: message.value, setup: system.value, topic: kind.value });
+    if (active) drafts.set(active, { text: message.value, setup: system.value, email: email.value, topic: kind.value });
     project.value = filters.some(button => button.dataset.filter === value) ? value : '';
     active = project.value;
     const draft = drafts.get(active);
     message.value = draft?.text || '';
     system.value = draft?.setup || '';
+    email.value = draft?.email || '';
     kind.value = draft?.topic || 'bug';
     for (const panel of related) panel.hidden = panel.dataset.links !== active;
     for (const button of filters) {
@@ -94,15 +96,21 @@
   project.onchange = () => choose(project.value);
   kind.onchange = reportOptions;
   input.oninput = search;
-  message.oninput = system.oninput = clearFeedback;
+  message.oninput = system.oninput = email.oninput = clearFeedback;
   document.addEventListener('support-submitted', event => {
     const sent = event.detail;
     if (active === sent.project) {
+      email.value = '';
       if (message.value.trim() === sent.message) message.value = '';
       if (system.value.trim() === (sent.system || '')) system.value = '';
     } else if (drafts.get(sent.project)?.text.trim() === sent.message) {
       drafts.delete(sent.project);
     }
+  });
+
+  window.addEventListener('pagehide', () => {
+    drafts.clear();
+    email.value = '';
   });
 
   function revealAnswer() {

@@ -1,4 +1,4 @@
-import { client, get, lang, renderThread, t } from './desk.js';
+import { client, get, lang, renderThread, t } from './desk.js?v=mail1';
 
 const code = get('code');
 const feedback = get('feedback');
@@ -63,6 +63,14 @@ get('send').onclick = async () => {
     get('message').focus();
     return;
   }
+  const emailField = get('notify-email');
+  const address = emailField.value.trim();
+  const emailPattern = /^[a-zA-Z0-9_+%-]+([.][a-zA-Z0-9_+%-]+)*@[a-zA-Z0-9-]+([.][a-zA-Z0-9-]+)*[.][a-zA-Z]{2,63}$/;
+  if (address && (!emailField.validity.valid || !emailPattern.test(address))) {
+    feedback.textContent = t('본인 이메일 주소를 확인하거나 비워 두세요.', 'Check your email address or leave it blank.');
+    emailField.focus();
+    return;
+  }
   if (!navigator.onLine) {
     feedback.textContent = unavailable;
     return;
@@ -85,14 +93,16 @@ get('send').onclick = async () => {
       switchTo(true);
       status.textContent = t('접수 확인이 지연되고 있어요. 코드를 보관하고 연결이 복구되면 조회하세요.', 'Confirmation is delayed. Save this code and check when you reconnect.');
     }, 10000);
-    await api.submit(key, fields);
+    await api.submit(key, fields, address);
     clearTimeout(timer);
     resetResult();
     displayCode(key);
     document.dispatchEvent(new CustomEvent('support-submitted', { detail: fields }));
     feedback.textContent = '';
     switchTo(true);
-    status.textContent = t('문의가 접수됐어요.', 'Your request was received.');
+    status.textContent = address
+      ? t('문의가 접수됐어요. 첫 답변이 등록되면 이메일로 알려드려요.', 'Request received. We will email you when support first replies.')
+      : t('문의가 접수됐어요.', 'Your request was received.');
     const seen = revision;
     try {
       const item = await api.lookup(key);

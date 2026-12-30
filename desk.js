@@ -1,7 +1,7 @@
 export const get = id => document.getElementById(id);
 export const lang = document.documentElement.lang;
 export const t = (ko, en) => lang === 'ko' ? ko : en;
-export const client = () => import('/rpgskills-site/support-client-v1.js');
+export const client = () => import('/rpgskills-site/support-client-v1.js?v=mail1');
 const projects = {
   site: t('홈페이지', 'Website'),
   rpgskills: 'RPGSkills',

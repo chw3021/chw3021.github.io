@@ -69,6 +69,8 @@ faq_ids = []
 for lang in ("ko", "en"):
     prefix = "/" + lang + "/"
     support = pages[prefix + "support/"]
+    assert support.values("type", id="notify-email") == ["email"]
+    assert all("required" not in a for _, a in support.tags if a.get("id") == "notify-email")
     assert {a["value"]: a["data-repo"] for _, a in support.tags if "data-repo" in a} == REPOS
     assert set(support.values("data-filter")) == set(REPOS) | {""}
     assert set(support.values("data-links")) == set(REPOS)
