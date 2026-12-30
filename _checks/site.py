@@ -33,18 +33,20 @@ class Page(HTMLParser):
         return [a[key] for _, a in self.tags if key in a and select.items() <= a.items()]
 
 
-paths = [ROOT / "index.html", ROOT / "support/index.html", *ROOT.glob("posts/*/index.html")]
+paths = [ROOT / "support/admin/index.html", ROOT / "index.html", ROOT / "support/index.html", *ROOT.glob("posts/*/index.html")]
 for lang in ("ko", "en"):
     paths.extend((ROOT / lang).rglob("index.html"))
 pages = {"/" + path.relative_to(ROOT).as_posix()[:-10]: Page(path) for path in paths}
 pages["/404.html"] = Page(ROOT / "404.html")
 listed = [loc.text for loc in ElementTree.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")]
-localized = {SITE + path for path in pages if path.startswith(("/ko/", "/en/"))}
+localized = {SITE + path for path in pages if path.startswith(("/ko/", "/en/")) and not path.endswith("/support/admin/")}
 assert sorted(listed) == sorted(localized), "Sitemap and localized pages differ"
 
 checks = 0
 for path, page in pages.items():
-    if path != "/404.html":
+    if path.endswith("/support/admin/"):
+        assert page.values("content", name="robots") == ["noindex,nofollow"]
+    elif path != "/404.html":
         assert page.values("href", rel="canonical") == [SITE + path], path
         assert page.values("content", property="og:url") == [SITE + path], path
         neutral = path[3:] if path.startswith(("/ko/", "/en/")) else path

@@ -7,7 +7,6 @@
   const message = get('message');
   const system = get('system');
   const feedback = get('feedback');
-  const manual = get('manual');
   const filters = [...get('filters').querySelectorAll('button')];
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s._-]/g, '');
   const related = document.querySelectorAll('[data-links]');
@@ -32,8 +31,6 @@
 
   function clearFeedback() {
     feedback.textContent = '';
-    manual.hidden = true;
-    manual.value = '';
   }
 
   function reportOptions() {
@@ -54,12 +51,9 @@
     }[kind.value];
 
     // Keep free text out of URLs and browser history, including on external links.
-    const prefix = '[' + (project.value === 'sprunki-jump' ? 'SprunkiJumpMap' : option.textContent) + ']';
     const scope = project.value === 'sprunki-jump' ? ' in:title SprunkiJumpMap' : '';
     get('existing').href = issues + '?q=' + encodeURIComponent('is:issue' + scope);
     get('mine').href = issues + '?q=' + encodeURIComponent('is:issue author:@me');
-    get('open').href = issues + '/new?title=' + encodeURIComponent(prefix + ' ' + kind.selectedOptions[0].textContent + ' ');
-    get('destination').textContent = 'chw3021/' + repo;
   }
 
   function choose(value, syncURL = true) {
@@ -101,29 +95,15 @@
   kind.onchange = reportOptions;
   input.oninput = search;
   message.oninput = system.oninput = clearFeedback;
-  get('copy').onclick = async () => {
-    clearFeedback();
-    if (!message.value.trim()) {
-      feedback.textContent = t('문의 내용을 먼저 입력해 주세요.', 'Add a description first.');
-      message.focus();
-      return;
+  document.addEventListener('support-submitted', event => {
+    const sent = event.detail;
+    if (active === sent.project) {
+      if (message.value.trim() === sent.message) message.value = '';
+      if (system.value.trim() === (sent.system || '')) system.value = '';
+    } else if (drafts.get(sent.project)?.text.trim() === sent.message) {
+      drafts.delete(sent.project);
     }
-    const draft = [
-      project.selectedOptions[0].textContent + ' · ' + kind.selectedOptions[0].textContent,
-      system.value.trim() && t('사용 환경 — ', 'Setup — ') + system.value.trim(),
-      message.value.trim()
-    ].filter(Boolean).join('\n\n');
-    try {
-      await navigator.clipboard.writeText(draft);
-      feedback.textContent = t('복사했어요. GitHub에 붙여넣고 등록해 주세요.', 'Copied. Paste and submit on GitHub.');
-    } catch {
-      manual.value = draft;
-      manual.hidden = false;
-      manual.focus();
-      manual.select();
-      feedback.textContent = t('선택된 내용을 직접 복사해 주세요.', 'Copy the selected text manually.');
-    }
-  };
+  });
 
   function revealAnswer() {
     const target = answers.find(({ item }) => '#' + item.id === location.hash);

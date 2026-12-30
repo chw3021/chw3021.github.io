@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Help center | Games, plugin support and feedback · chw3021</title>
-    <meta name="description" content="Get help with RPGSkills setup, SprunkiJumpMap, web game controls and saves. Browse common fixes, report a bug or suggest a feature." />
+    <meta name="description" content="Get help with RPGSkills setup, SprunkiJumpMap, web game controls and saves. Ask privately and check replies without an account." />
     <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
     <link rel="canonical" href="https://chw3021.github.io/en/support/" />
     <link rel="alternate" hreflang="ko" href="https://chw3021.github.io/ko/support/" />
@@ -13,14 +13,17 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Help center | Games, plugin support and feedback · chw3021" />
-    <meta property="og:description" content="Get help with RPGSkills setup, SprunkiJumpMap, web game controls and saves. Browse common fixes, report a bug or suggest a feature." />
+    <meta property="og:description" content="Get help with RPGSkills setup, SprunkiJumpMap, web game controls and saves. Ask privately and check replies without an account." />
     <meta property="og:url" content="https://chw3021.github.io/en/support/" />
     <meta property="og:image" content="https://chw3021.github.io/covers/arena.jpg" />
     <meta property="og:locale" content="en_US" />
     <script src="/preferences.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" href="/home.css" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="/desk.css" />
     <script defer src="/support.js"></script>
+    <script type="module" src="/ticket.js"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -41,7 +44,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input type="search" id="lookup" aria-label="Search help" placeholder="Search help topics" maxlength="100" autocomplete="off" />
           </div>
-          <div class="quick"><a href="#answers">FAQs</a><a href="#contact">Contact us</a><a href="#services">Service status</a></div>
+          <div class="quick"><a href="#answers">FAQs</a><a href="#contact">Contact us</a><a href="#check">Check reply</a><a href="#services">Service status</a></div>
         </div>
         <img class="mascot" src="/help-mascot.svg" alt="" width="160" height="108" />
       </section>
@@ -116,9 +119,9 @@
             <summary><span><small>SprunkiJumpMap</small>Where do I get help with my Roblox account or billing?</span><svg aria-hidden="true" class="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
             <div class="answer"><p>Contact Roblox Support for sign-in, payment and refund issues. Never post passwords, verification codes or receipts in public.</p><a href="https://www.roblox.com/support">Roblox Support <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
           </details>
-          <details id="report-help" data-project="site" data-terms="버그 오류 제안 피드백 문의 github issue status contact">
-            <summary><span><small>Website</small>How do I follow a report?</span><svg aria-hidden="true" class="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
-            <div class="answer"><p>Choose a project below and open My reports. Sign in to GitHub to see issues you posted and their replies. Preparing a draft here does not create an issue.</p><a href="#contact">Find my reports <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+          <details id="report-help" data-project="site" data-terms="버그 오류 제안 피드백 문의 답변 조회 코드 비공개 github issue status contact ticket private code">
+            <summary><span><small>Website</small>How do I check a private reply?</span><svg aria-hidden="true" class="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="answer"><p>Paste the private code from your confirmation into Check reply, even on another device. We do not send email notifications or recover lost codes. For older public issues, choose a project and follow the GitHub link.</p><a href="#check">Check reply →</a></div>
           </details>
           <div id="empty" hidden>
             <strong>No matching answers.</strong>
@@ -130,19 +133,12 @@
         <div class="contact-stack">
           <section id="contact">
             <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12v-2a9 9 0 0 1 18 0v6q0 5-6 5h-3M3 10h3q1 0 1 2v4q0 1-1 1H4q-1 0-1-2zM21 10h-3q-1 0-1 2v4q0 1 1 1h3"/></svg>Contact us</h2>
-            <p>We use GitHub Issues for bugs, questions and ideas. Sign in to GitHub to post your report.</p>
-            <div class="warning">Reports are public. Leave out names, emails, passwords, server addresses and payment details.</div>
-            <noscript>
-              <p>Choose a project and select New issue. Include your setup and steps to reproduce.</p>
-              <div class="plain-links">
-            <a href="https://github.com/chw3021/rpgskills-releases/issues">RPGSkills</a>
-            <a href="https://github.com/chw3021/chw3021.github.io/issues">SprunkiJumpMap</a>
-            <a href="https://github.com/chw3021/survivor-arena/issues">Survivor Arena</a>
-            <a href="https://github.com/chw3021/CompanyDefense/issues">Company Defense</a>
-            <a href="https://github.com/chw3021/choice-game/issues">The Geoamse Conspiracy</a>
-            <a href="https://github.com/chw3021/chw3021.github.io/issues">Website</a>
-              </div>
-            </noscript>
+            <p>Ask privately without an account. Save your code to check the reply later.</p>
+            <noscript>Enable JavaScript to send or check a private request.</noscript>
+            <div class="switcher" role="group" aria-label="Support options">
+              <button id="new-tab" type="button" aria-controls="composer" aria-pressed="true">New request</button>
+              <button id="check-tab" type="button" aria-controls="check" aria-pressed="false">Check reply</button>
+            </div>
             <div id="composer" hidden>
               <label for="project">Project</label>
               <select id="project">
@@ -155,10 +151,6 @@
                 <option value="site" data-repo="chw3021.github.io">Website</option>
               </select>
               <div id="report" hidden>
-                <div class="issue-links">
-                  <a id="existing" target="_blank" rel="noopener noreferrer">Browse issues</a>
-                  <a id="mine" target="_blank" rel="noopener noreferrer">My reports</a>
-                </div>
                 <p id="billing" hidden><a href="https://www.roblox.com/support">For accounts or payments, contact Roblox Support</a></p>
                 <label for="kind">Topic</label>
                 <select id="kind">
@@ -170,14 +162,44 @@
                 <input id="system" maxlength="100" autocomplete="off" />
                 <label for="message">Description</label>
                 <textarea id="message" rows="4" maxlength="2000" autocomplete="off"></textarea>
-                <p class="hint">Your draft stays on this page. Copy it, paste it into the GitHub issue body, finish the title and submit there.</p>
-                <button id="copy" type="button" class="soft-btn">1. Copy report</button>
-                <textarea id="manual" rows="5" readonly aria-label="Copy manually" hidden></textarea>
+                <div class="warning">Leave out names, email addresses, passwords, server addresses and payment information.</div>
+                <p class="hint">Requests are stored in Firebase. You can delete yours under Check reply. <a href="/rpgskills-site/privacy/">Privacy</a></p>
+                <button type="button" class="primary-btn" id="send">Send private request →</button>
                 <div role="status" id="feedback"></div>
-                <a class="primary-btn" id="open" target="_blank" rel="noopener noreferrer">2. Open GitHub issue<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-                <small id="destination"></small>
+                <details class="public-links">
+                  <summary>Public GitHub issues</summary>
+                  <div class="issue-links">
+                    <a id="existing" target="_blank" rel="noopener noreferrer">Browse public issues</a>
+                    <a id="mine" target="_blank" rel="noopener noreferrer">My public issues</a>
+                  </div>
+                </details>
               </div>
             </div>
+            <div id="check" hidden>
+              <label for="code">Private lookup code</label>
+              <input id="code" type="password" maxlength="72" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your private code" />
+              <button class="primary-btn" id="fetch" type="button">Look up request →</button>
+              <p id="lookup-note" class="hint">No email is sent. Lost codes cannot be recovered.</p>
+              <div id="check-state" role="status"></div>
+              <div id="receipt" hidden>
+                <strong>Save your private code</strong>
+                <p>Anyone with the code can read and delete this request. Keep it private. This site does not save it on your device.</p>
+                <input id="issued" readonly autocomplete="off" spellcheck="false" aria-label="Issued private code" />
+                <div class="desk-actions">
+                  <button type="button" id="copy-code" class="soft-btn">Copy code</button>
+                  <button type="button" id="download-code" class="soft-btn">Save file</button>
+                </div>
+                <div role="status" id="copied"></div>
+              </div>
+              <div id="result" hidden>
+                <div id="thread"></div>
+                <div class="desk-actions">
+                  <button type="button" class="soft-btn" id="clear">Close</button>
+                  <button type="button" class="soft-btn danger" id="delete">Delete request</button>
+                </div>
+              </div>
+            </div>
+            <a class="admin-entry" href="/en/support/admin/">Admin sign-in →</a>
           </section>
           <section id="services">
             <h2>Platform status</h2>
@@ -191,7 +213,7 @@
       <section id="about">
         <h2>About this site</h2>
         <p>Explore three browser games, a Roblox jump map and a Minecraft plugin by chw3021. Open a project to play or install it, or visit the guides for controls and examples.</p>
-        <p>The hub stores language and theme choices in your browser. Refreshing can clear your search and report draft. Check your account and privacy settings when visiting GitHub or Roblox.</p>
+        <p>The hub stores language and theme choices in your browser. Refreshing can clear unsent drafts. Use your code to read submitted requests. Check your account and privacy settings when visiting GitHub or Roblox.</p>
         <div class="quick"><a href="/en/#games">Game guides</a><a href="/rpgskills-site/privacy/">Privacy</a><a href="https://github.com/chw3021">Developer on GitHub</a></div>
       </section>
     </main>

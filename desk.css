@@ -1,0 +1,61 @@
+/* Private support */
+.switcher,.desk-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; align-items:center }
+.switcher { background:var(--field); border:1px solid var(--line); padding:4px; border-radius:12px }
+.switcher button,.ticket-row { color:var(--muted); font:inherit; font-weight:650; font-size:14px; display:block }
+.switcher button { flex:1; white-space:nowrap; padding:11px 4px }
+.switcher button[aria-pressed=true] { color:var(--accent); background:var(--tint) }
+.switcher button:hover,.admin-entry:hover { color:var(--accent) }
+.admin-entry { display:block; color:var(--muted); border-top:1px solid var(--line); margin-top:20px; padding-top:15px; font-size:14px }
+.public-links { margin-top:18px; border:0; border-radius:0 }
+.public-links summary { padding:5px 0; font-size:14px; color:var(--muted) }
+.public-links summary::after { content:"+"; margin-left:auto }
+.public-links[open] summary::after { content:"−" }
+#contact .desk-actions button { flex:1; min-width:fit-content; width:auto; margin:0; padding:10px; font-size:14px }
+.support button:disabled { opacity:.6; cursor:wait }
+#contact :is(#check-state,#copied):not(:empty),.inbox [role=status]:not(:empty) { color:var(--accent); margin-top:14px; font-size:15px; font-weight:650 }
+#receipt,#result,.operator-note { margin-top:18px; overflow-wrap:anywhere }
+#receipt,.operator-note { padding:16px; border-radius:12px; background:var(--tint) }
+#receipt p { margin:5px 0 12px; font-size:14px }
+#receipt #issued { font-size:14px; font-family:monospace; letter-spacing:0 }
+#thread { overflow-wrap:anywhere; border-top:1px solid var(--line); margin-top:20px; padding-top:18px }
+#thread small { margin:6px 0; color:var(--muted) }
+.support .ticket-text { white-space:pre-wrap; font-size:16px; color:inherit; word-break:normal }
+.waiting { color:var(--accent) }
+.answered { color:#6be0c1 }
+[data-theme=light] .answered { color:#08694f }
+.support button.danger { color:#ffabad }
+[data-theme=light] .support button.danger { color:#a22d30 }
+.inbox .help-hero p { margin:12px 0 18px }
+.inbox #workspace { margin:34px auto 0 }
+.inbox h2 { margin-right:auto }
+.inbox-grid { display:grid; grid-template-columns:minmax(280px,38%) minmax(0,1fr); gap:24px; margin-top:18px; align-items:start }
+.inbox-grid>div,.editor { padding:clamp(16px,2vw,28px); background:var(--panel); border:1px solid var(--line); border-radius:15px }
+.inbox-grid label { display:block; font-weight:650; margin-bottom:8px }
+.editor label { margin-top:22px }
+#selected { scroll-margin-top:18px }
+.editor #thread { margin:0; padding:0; border:none }
+.editor textarea { resize:vertical }
+#queue { max-height:68vh; overflow:auto; margin:14px -5px 0; padding:5px; display:grid; gap:10px }
+.ticket-row { background:var(--field); border:1px solid var(--line); padding:14px; text-align:left; overflow-wrap:anywhere; width:100%; min-width:0 }
+.ticket-row:is(:hover,[aria-pressed=true]) { border-color:var(--accent) }
+.ticket-row span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font-weight:500; font-size:15px }
+.ticket-row small { color:var(--muted); margin:6px 0 }
+#more { width:100%; margin-top:12px }
+@media(max-width:780px) {
+  .inbox-grid { grid-template-columns:minmax(0,1fr) }
+  #queue { max-height:44vh }
+  .inbox .help-hero p { margin-top:20px }
+  .assist-links a { padding-inline:6px; font-size:14px }
+  #contact .switcher button { font-size:13px }
+}
+
+.support [hidden] { display:none !important }
+#contact :is(#check,#composer) { min-width:0 }
+#receipt #issued { padding:9px }
+#contact .switcher button { line-height:1.5 }
+@media(max-width:370px) {
+  .assist-links a { padding-inline:3px; font-size:13px }
+  .inbox .help-hero h1 { margin-right:0 }
+  .inbox .mascot { display:none }
+  .help-hero .quick { gap:4px 12px }
+}

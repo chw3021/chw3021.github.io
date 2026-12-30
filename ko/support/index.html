@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>고객지원 | 게임 도움말과 오류 제보 · chw3021</title>
-    <meta name="description" content="RPGSkills 설치, 스프런키 점프맵 실행, 웹 게임 조작과 저장 문제를 검색하고 프로젝트별로 오류를 제보하거나 기능을 제안하세요." />
+    <meta name="description" content="RPGSkills 설치, 스프런키 점프맵 실행, 웹 게임 조작과 저장 문제를 검색하고 가입 없이 비공개 문의를 등록하고 답변을 확인하세요." />
     <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
     <link rel="canonical" href="https://chw3021.github.io/ko/support/" />
     <link rel="alternate" hreflang="ko" href="https://chw3021.github.io/ko/support/" />
@@ -13,14 +13,17 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="고객지원 | 게임 도움말과 오류 제보 · chw3021" />
-    <meta property="og:description" content="RPGSkills 설치, 스프런키 점프맵 실행, 웹 게임 조작과 저장 문제를 검색하고 프로젝트별로 오류를 제보하거나 기능을 제안하세요." />
+    <meta property="og:description" content="RPGSkills 설치, 스프런키 점프맵 실행, 웹 게임 조작과 저장 문제를 검색하고 가입 없이 비공개 문의를 등록하고 답변을 확인하세요." />
     <meta property="og:url" content="https://chw3021.github.io/ko/support/" />
     <meta property="og:image" content="https://chw3021.github.io/covers/arena.jpg" />
     <meta property="og:locale" content="ko_KR" />
     <script src="/preferences.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" href="/home.css" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="/desk.css" />
     <script defer src="/support.js"></script>
+    <script type="module" src="/ticket.js"></script>
   </head>
   <body>
     <a class="skip" href="#content">본문으로 건너뛰기</a>
@@ -41,7 +44,7 @@
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input type="search" id="lookup" aria-label="도움말 검색" placeholder="설치, 저장, 무기 검색" maxlength="100" autocomplete="off" />
           </div>
-          <div class="quick"><a href="#answers">자주 묻는 질문</a><a href="#contact">문의하기</a><a href="#services">서비스 상태</a></div>
+          <div class="quick"><a href="#answers">자주 묻는 질문</a><a href="#contact">문의하기</a><a href="#check">답변 조회</a><a href="#services">서비스 상태</a></div>
         </div>
         <img class="mascot" src="/help-mascot.svg" alt="" width="160" height="108" />
       </section>
@@ -116,9 +119,9 @@
             <summary><span><small>스프런키 점프맵</small>계정 로그인이나 Robux 결제 문제는 어디에 문의하나요?</span><svg aria-hidden="true" class="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
             <div class="answer"><p>계정 복구, 결제, 환불은 Roblox 공식 고객지원에서 문의하세요. 비밀번호, 인증 코드, 영수증을 공개 게시판에 올리지 마세요.</p><a href="https://www.roblox.com/support">Roblox 공식 고객지원 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
           </details>
-          <details id="report-help" data-project="site" data-terms="버그 오류 제안 피드백 문의 github issue status contact">
-            <summary><span><small>홈페이지</small>보낸 문의와 답변은 어디서 확인하나요?</span><svg aria-hidden="true" class="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
-            <div class="answer"><p>아래에서 프로젝트를 선택하고 ‘내 문의’를 여세요. GitHub에 로그인하면 직접 등록한 글과 답변을 확인할 수 있어요. 이 페이지에서 초안만 작성했다면 아직 등록된 글이 없어요.</p><a href="#contact">문의 내역 찾기 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+          <details id="report-help" data-project="site" data-terms="버그 오류 제안 피드백 문의 답변 조회 코드 비공개 github issue status contact ticket private code">
+            <summary><span><small>홈페이지</small>비공개 문의에 달린 답변은 어디서 보나요?</span><svg aria-hidden="true" class="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="answer"><p>‘답변 조회’에 접수할 때 받은 비밀 코드를 붙여넣으세요. 다른 기기에서도 사용할 수 있어요. 이메일 알림은 발송하지 않으며 코드를 잃어버리면 복구할 수 없어요. 기존 공개 문의는 프로젝트를 고른 뒤 GitHub에서 확인하세요.</p><a href="#check">답변 조회 →</a></div>
           </details>
           <div id="empty" hidden>
             <strong>일치하는 도움말이 없어요.</strong>
@@ -130,19 +133,12 @@
         <div class="contact-stack">
           <section id="contact">
             <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12v-2a9 9 0 0 1 18 0v6q0 5-6 5h-3M3 10h3q1 0 1 2v4q0 1-1 1H4q-1 0-1-2zM21 10h-3q-1 0-1 2v4q0 1 1 1h3"/></svg>문의하기</h2>
-            <p>오류 제보, 질문과 제안은 프로젝트별 GitHub에서 받아요. 로그인한 뒤 직접 등록해 주세요.</p>
-            <div class="warning">등록한 글은 누구나 볼 수 있어요. 이름, 이메일, 비밀번호, 서버 주소, 결제 정보는 적지 마세요.</div>
-            <noscript>
-              <p>프로젝트를 선택하고 New issue를 누르세요. 사용 환경과 문제를 재현하는 방법을 알려 주세요.</p>
-              <div class="plain-links">
-            <a href="https://github.com/chw3021/rpgskills-releases/issues">RPGSkills</a>
-            <a href="https://github.com/chw3021/chw3021.github.io/issues">스프런키 점프맵</a>
-            <a href="https://github.com/chw3021/survivor-arena/issues">Survivor Arena</a>
-            <a href="https://github.com/chw3021/CompanyDefense/issues">컴퍼니 디펜스</a>
-            <a href="https://github.com/chw3021/choice-game/issues">거암세의 음모</a>
-            <a href="https://github.com/chw3021/chw3021.github.io/issues">홈페이지</a>
-              </div>
-            </noscript>
+            <p>가입 없이 관리자에게 문의하세요. 접수 후 받은 비밀 코드로 답변을 확인할 수 있어요.</p>
+            <noscript>비공개 문의를 사용하려면 자바스크립트를 켜 주세요.</noscript>
+            <div class="switcher" role="group" aria-label="문의 메뉴">
+              <button id="new-tab" type="button" aria-controls="composer" aria-pressed="true">비공개 문의</button>
+              <button id="check-tab" type="button" aria-controls="check" aria-pressed="false">답변 조회</button>
+            </div>
             <div id="composer" hidden>
               <label for="project">프로젝트</label>
               <select id="project">
@@ -155,10 +151,6 @@
                 <option value="site" data-repo="chw3021.github.io">홈페이지</option>
               </select>
               <div id="report" hidden>
-                <div class="issue-links">
-                  <a id="existing" target="_blank" rel="noopener noreferrer">기존 문의 검색</a>
-                  <a id="mine" target="_blank" rel="noopener noreferrer">내 문의</a>
-                </div>
                 <p id="billing" hidden><a href="https://www.roblox.com/support">계정·결제는 Roblox 공식 고객지원으로</a></p>
                 <label for="kind">문의 유형</label>
                 <select id="kind">
@@ -170,14 +162,44 @@
                 <input id="system" maxlength="100" autocomplete="off" />
                 <label for="message">문의 내용</label>
                 <textarea id="message" rows="4" maxlength="2000" autocomplete="off"></textarea>
-                <p class="hint">입력 내용은 이 페이지에서만 초안으로 만들어요. 아래에서 복사한 뒤 GitHub 본문에 붙여넣고 제목을 완성해 등록하세요.</p>
-                <button id="copy" type="button" class="soft-btn">1. 문의 내용 복사</button>
-                <textarea id="manual" rows="5" readonly aria-label="직접 복사할 내용" hidden></textarea>
+                <div class="warning">이름, 이메일, 비밀번호, 서버 주소, 결제 정보는 입력하지 마세요.</div>
+                <p class="hint">문의 내용은 Firebase에 저장되며, 답변 조회에서 직접 삭제할 수 있어요. <a href="/rpgskills-site/ko/privacy/">개인정보 안내</a></p>
+                <button type="button" class="primary-btn" id="send">비공개 문의 등록 →</button>
                 <div role="status" id="feedback"></div>
-                <a class="primary-btn" id="open" target="_blank" rel="noopener noreferrer">2. GitHub에서 작성하기<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-                <small id="destination"></small>
+                <details class="public-links">
+                  <summary>기존 GitHub 공개 문의</summary>
+                  <div class="issue-links">
+                    <a id="existing" target="_blank" rel="noopener noreferrer">공개 문의 목록</a>
+                    <a id="mine" target="_blank" rel="noopener noreferrer">내 공개 문의</a>
+                  </div>
+                </details>
               </div>
             </div>
+            <div id="check" hidden>
+              <label for="code">비밀 조회 코드</label>
+              <input id="code" type="password" maxlength="72" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="접수할 때 받은 코드를 붙여넣으세요" />
+              <button class="primary-btn" id="fetch" type="button">문의와 답변 조회 →</button>
+              <p id="lookup-note" class="hint">이메일 알림은 발송하지 않아요. 분실한 코드는 복구할 수 없어요.</p>
+              <div id="check-state" role="status"></div>
+              <div id="receipt" hidden>
+                <strong>비밀 조회 코드를 보관하세요</strong>
+                <p>이 코드를 가진 사람은 문의를 읽고 삭제할 수 있어요. 공유하지 마세요. 사이트에는 자동 저장되지 않아요.</p>
+                <input id="issued" readonly autocomplete="off" spellcheck="false" aria-label="발급된 비밀 코드" />
+                <div class="desk-actions">
+                  <button type="button" id="copy-code" class="soft-btn">코드 복사</button>
+                  <button type="button" id="download-code" class="soft-btn">파일 저장</button>
+                </div>
+                <div role="status" id="copied"></div>
+              </div>
+              <div id="result" hidden>
+                <div id="thread"></div>
+                <div class="desk-actions">
+                  <button type="button" class="soft-btn" id="clear">조회 닫기</button>
+                  <button type="button" class="soft-btn danger" id="delete">문의 삭제</button>
+                </div>
+              </div>
+            </div>
+            <a class="admin-entry" href="/ko/support/admin/">관리자 로그인 →</a>
           </section>
           <section id="services">
             <h2>외부 서비스 상태</h2>
@@ -191,7 +213,7 @@
       <section id="about">
         <h2>사이트 안내</h2>
         <p>chw3021이 제작한 웹 게임 세 편, Roblox 점프맵과 마인크래프트 플러그인을 한곳에 모았어요. 각 프로젝트에서 플레이하거나 설치하고, 공략에서 조작 방법과 예시를 확인할 수 있어요.</p>
-        <p>홈페이지는 언어와 테마를 브라우저에 저장해요. 이곳에서 검색하거나 작성한 초안은 새로고침하면 사라질 수 있어요. GitHub와 Roblox에서는 각 서비스의 계정과 개인정보 설정을 확인하세요.</p>
+        <p>홈페이지는 언어와 테마를 브라우저에 저장해요. 문의 초안은 새로고침하면 사라질 수 있어요. 등록한 비공개 문의는 조회 코드로 확인하세요. GitHub와 Roblox에서는 각 서비스의 계정과 개인정보 설정을 확인하세요.</p>
         <div class="quick"><a href="/ko/#games">공략 모음</a><a href="/rpgskills-site/ko/privacy/">개인정보 처리방침</a><a href="https://github.com/chw3021">개발자 GitHub</a></div>
       </section>
     </main>

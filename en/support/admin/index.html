@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support inbox | chw3021</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/preferences.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/home.css" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="/desk.css" />
+    <script type="module" src="/inbox.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="/en/"><svg viewBox="0 0 13 10" aria-hidden="true"><path d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v4h-2V7h-1v2H3V7H2v2H0V5h1V4h1zM3 5v1h2V5zm5 0v1h2V5zM2 9h2v1H2zm7 0h2v1H9z" fill-rule="evenodd"/></svg>chw3021</a>
+        <nav><a href="/en/#projects">Projects</a><a href="/en/posts/sprunki-jump/">Roblox</a><a href="/en/#games">Guides</a><a href="/en/#tools">Setup</a><a href="/en/#news">News</a></nav>
+        <a class="help-link" aria-current="page" href="/en/support/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12v-2a9 9 0 0 1 18 0v6q0 5-6 5h-3M3 10h3q1 0 1 2v4q0 1-1 1H4q-1 0-1-2zM21 10h-3q-1 0-1 2v4q0 1 1 1h3"/></svg>Help center</a>
+        <div class="settings"><a lang="ko" hreflang="ko" href="/ko/support/admin/">한국어</a><a lang="en" hreflang="en" href="/en/support/admin/" aria-current="page">EN</a><button hidden id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button></div>
+      </div>
+    </header>
+    <main id="content" class="wrap support inbox">
+      <div class="breadcrumb"><a href="/en/support/">Help center</a> / Administrator</div>
+      <section class="help-hero">
+        <div>
+          <h1>Private support inbox</h1>
+          <p>Only approved Google accounts can read and answer requests.</p>
+          <button type="button" id="login" class="primary-btn" disabled>Sign in with Google</button>
+          <button type="button" id="logout" class="soft-btn" hidden>Sign out</button>
+          <div role="status" id="admin-state">Preparing sign-in…</div>
+        </div>
+        <img class="mascot" src="/help-mascot.svg" alt="" width="160" height="108" />
+      </section>
+      <section id="workspace" hidden>
+        <div class="desk-actions">
+          <h2>Inbox</h2>
+          <button type="button" id="refresh" class="soft-btn">Refresh</button>
+        </div>
+        <div class="inbox-grid">
+          <div>
+            <label for="filter">Filter loaded requests</label>
+            <select id="filter">
+              <option value="all">All</option>
+              <option value="waiting">Awaiting reply</option>
+              <option value="answered">Answered</option>
+            </select>
+            <p id="count" role="status"></p>
+            <div id="queue"></div>
+            <button type="button" id="more" class="soft-btn" hidden>Load older requests</button>
+          </div>
+          <section class="editor">
+            <p id="choose">Choose a request to open it.</p>
+            <div id="selected" hidden>
+              <div id="thread"></div>
+              <label for="response">Your reply</label>
+              <textarea id="response" maxlength="3000" rows="7" autocomplete="off"></textarea>
+              <p>Saving replaces any previous reply. The visitor can read it with their code.</p>
+              <div class="desk-actions">
+                <button type="button" class="primary-btn" id="answer">Save reply</button>
+                <button type="button" class="soft-btn danger" id="erase">Delete request</button>
+              </div>
+              <div id="save-state" role="status"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div><strong>© chw3021</strong><small>Web games · Roblox · Minecraft plugins</small></div>
+      <div class="footlinks">
+        <a href="/en/support/">Help center</a>
+        <a href="/en/support/#contact">Contact &amp; feedback</a>
+        <a href="/en/support/#about">About</a>
+        <a href="/rpgskills-site/privacy/">Privacy</a>
+        <a href="https://github.com/chw3021">GitHub</a>
+        <a href="/rpgskills-site/donate/">Support RPGSkills</a>
+      </div>
+    </footer>
+  </body>
+</html>
