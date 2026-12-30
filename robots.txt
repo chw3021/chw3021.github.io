@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://chw3021.github.io/sitemap.xml
 Sitemap: https://chw3021.github.io/rpgskills-site/sitemap.xml
+Sitemap: https://chw3021.github.io/rpgskills-site/sitemap.txt
