@@ -1,0 +1,101 @@
+* { box-sizing:border-box }
+:root { color-scheme:dark; --line:#2d303d; --accent:#b59aff; --panel:#1a1c27 }
+body { margin:0; background:#101119; color:#f7f7fc; font:16px/1.55 "Pretendard Variable",sans-serif; word-break:keep-all; letter-spacing:-.02em }
+.wrap { width:min(92%,1232px); margin:auto }
+a { text-decoration:none; color:inherit }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #fff; outline-offset:3px }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; flex:none }
+header { border-bottom:1px solid var(--line) }
+.bar,.logo,nav,.github,.heading,.views:not([hidden]),.genre,.action,.guide,summary,footer,.refs { display:flex; align-items:center }
+.bar { height:74px; gap:54px }
+.logo { font-size:23px; font-weight:850; gap:11px; letter-spacing:-.04em }
+.logo svg { width:33px; height:28px; fill:var(--accent); stroke:none }
+nav { gap:32px }
+nav a,.github { font-size:15px; font-weight:600; color:#c1c3d3; padding:10px 0 }
+.github { margin-left:auto; gap:6px }
+nav a:hover,.github:hover,footer a:hover { color:var(--accent) }
+section,details { scroll-margin-top:24px }
+.heading { justify-content:space-between; margin:48px 0 24px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(27px,3vw,38px); line-height:1.25; letter-spacing:-.045em }
+.views { background:var(--panel); border-radius:10px; padding:3px; border:1px solid var(--line) }
+button { color:#a4a7ba; background:none; cursor:pointer; border:none; border-radius:7px; padding:9px 12px; display:grid }
+button[aria-pressed=true] { color:#cab5ff; background:#39334f }
+.cards,.guides { display:grid; gap:18px; grid-template-columns:repeat(4,minmax(0,1fr)) }
+.project,.guide,details { background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden }
+.project,.info { display:flex; flex-direction:column }
+.project img { width:100%; aspect-ratio:1.26; object-fit:cover; display:block }
+.survivor-arena img { object-position:6% center }
+.company-defense img { object-fit:contain; background:center / cover url("covers/office.jpg"); padding:10px }
+.rpgskills { --color:#77dcbc }
+.survivor-arena { --color:#ffad7e }
+.company-defense { --color:#81bdff }
+.choice-game { --color:#c2a2ff }
+.info { padding:21px; flex:1 }
+.genre { gap:6px; color:var(--color); font-size:14px; font-weight:650 }
+.genre svg { width:16px }
+h2 { font-size:25px; line-height:1.32; letter-spacing:-.035em }
+.info h2 { margin:7px 0 9px }
+.info p { color:#bec1d2; font-size:15px; margin-bottom:23px }
+.action { margin-top:auto; border-radius:9px; background:var(--color); color:#10111a; font-weight:750; gap:7px; justify-content:center; min-height:46px }
+.play { fill:currentColor; width:15px }
+.project:hover,.guide:hover { border-color:var(--color) }
+.project:hover .action { filter:brightness(1.13) }
+#games { margin:48px 0 24px }
+.guides { margin-top:19px; grid-template-columns:repeat(2,1fr); gap:12px 18px }
+.guide { padding:17px 22px; gap:16px; font-weight:600; border-radius:12px }
+.guide svg:first-child { color:var(--color); width:24px; height:24px }
+small { display:block; color:#b6b9cb; font-size:14px; margin-bottom:2px }
+.arrow,.down { margin-left:auto; color:#afb1c1 }
+details { border-radius:12px }
+summary { padding:19px 22px; cursor:pointer; gap:12px; font-weight:650 }
+summary::-webkit-details-marker { display:none }
+details[open] .down { transform:rotate(180deg) }
+.matcher,.refs { max-width:810px; margin:auto; padding:16px 20px 24px }
+.matcher p { margin:12px 0; color:#ced0df }
+.matcher a,.refs a { color:#c5afff; text-decoration:underline; text-underline-offset:4px }
+.refs { gap:18px; flex-wrap:wrap }
+input,table { width:100%; font:inherit; margin-top:10px }
+input { padding:12px; border:1px solid #757891; border-radius:8px }
+table { border-collapse:collapse; overflow-wrap:anywhere; word-break:normal }
+td,th { padding:10px 4px; text-align:left; border-bottom:1px solid #454857 }
+.matched { background:#423266 }
+footer { padding:40px 0; justify-content:space-between; font-size:14px; color:#acafc1 }
+@media(max-width:1080px) {
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .project img { aspect-ratio:2 }
+}
+.cards.rows { grid-template-columns:1fr }
+.rows .project { flex-direction:row }
+.rows img { width:20%; aspect-ratio:auto; height:140px; align-self:center }
+.rows .info { display:grid; grid-template-columns:1fr 170px; column-gap:20px; align-items:center }
+.rows .action { grid-area:1/2/4; margin:0 }
+.rows .info p { margin:0 }
+@media(max-width:740px) {
+  .bar { height:62px; gap:0; justify-content:space-between }
+  .logo { font-size:19px; gap:7px }
+  .logo svg { width:26px }
+  .github { display:none }
+  nav { gap:15px }
+  nav a { font-size:14px }
+  .heading,#games { margin:28px 0 16px }
+  .guides { grid-template-columns:1fr }
+  .cards,.guides { gap:12px }
+  .info { padding:15px }
+  .info h2 { font-size:21px }
+  .rows .info { display:flex; align-items:stretch; gap:8px }
+  .rows img { width:33%; height:136px }
+  .rows .info h2 { margin:0 }
+  .rows .info p { display:none }
+  .genre { font-size:13px }
+  .guide,summary { padding:15px; font-size:15px }
+  table { font-size:13px }
+}
+@media(max-width:560px) {
+  .cards { grid-template-columns:1fr }
+  .cards:not(.rows) .info { padding:18px }
+  .project img { aspect-ratio:2.35 }
+  .rows img { aspect-ratio:auto }
+  .info p { margin-bottom:16px }
+}
+@media(max-width:370px) { nav a:first-child { display:none } }

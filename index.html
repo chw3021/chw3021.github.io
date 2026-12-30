@@ -3,61 +3,90 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RPGSkills 설치 도우미와 웹 게임 공략 | chw3021 작업 기록</title>
-    <meta name="description" content="Paper·Spigot 서버에 맞는 RPGSkills 파일을 찾고, 스킬 피해 계산 예시와 웹 게임 세 편의 플레이 방법을 확인하세요." />
+    <title>chw3021 | 웹 게임과 마인크래프트 플러그인</title>
+    <meta name="description" content="Survivor Arena, 컴퍼니 디펜스, 거암세의 음모를 브라우저에서 플레이하고 RPGSkills 설치 파일과 직업별 공략을 확인하세요." />
     <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
     <link rel="canonical" href="https://chw3021.github.io/" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./home.css" />
   </head>
   <body>
-    <header class="top">
-      <a class="mark" href="./">chw3021 작업 기록</a>
-      <nav>
-        <a href="./posts/rpgskills/">RPGSkills</a>
-        <a href="./posts/survivor-arena/">Arena</a>
-        <a href="./posts/company-defense/">디펜스</a>
-        <a href="./posts/choice-game/">선택지</a>
-      </nav>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./"><svg viewBox="0 0 13 10" aria-hidden="true"><path d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v4h-2V7h-1v2H3V7H2v2H0V5h1V4h1zM3 5v1h2V5zm5 0v1h2V5zM2 9h2v1H2zm7 0h2v1H9z" fill-rule="evenodd"/></svg>chw3021</a>
+        <nav><a href="#projects">프로젝트</a><a href="#games">공략</a><a href="#tools">설치 도우미</a></nav>
+        <a class="github" href="https://github.com/chw3021">GitHub <svg aria-hidden="true" class="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
     </header>
-    <section class="door">
-      <div class="door-copy">
-        <p class="meta">chw3021 · 플러그인과 웹 게임</p>
-        <h1>RPGSkills 설치와 플레이 가이드</h1>
-        <p>서버를 처음 연다면 아래에서 설치 파일을 찾으세요. 이미 플레이 중이라면 직업별 스킬 계수와 몬스터의 등장 조건을 확인할 수 있습니다.</p>
-        <div class="door-links">
-          <a href="https://chw3021.github.io/rpgskills-site/ko/">RPGSkills 문서</a>
-          <a href="/rpgskills-site/ko/simulator/">스킬 계산기</a>
-          <a href="/rpgskills-site/ko/monsters/">몬스터 도감</a>
-          <a href="#games">웹 게임 공략</a>
+    <main class="wrap">
+      <section id="projects">
+        <div class="heading">
+          <h1>게임과 플러그인</h1>
+          <div class="views" role="group" aria-label="프로젝트 보기 방식" hidden>
+            <button aria-label="격자로 보기" aria-pressed="true"><svg aria-hidden="true" class="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+            <button aria-label="목록으로 보기" aria-pressed="false"><svg aria-hidden="true" class="list" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+          </div>
         </div>
-      </div>
-      <div class="carousel" data-carousel>
-        <a class="slide is-on" href="https://chw3021.github.io/rpgskills-site/ko/">
-          <img src="https://chw3021.github.io/rpgskills-site/hero-battle.png" alt="RPGSkills 메인 일러스트" />
-          <span class="slide-name">RPGSkills</span>
-        </a>
-        <a class="slide" href="https://chw3021.github.io/survivor-arena/">
-          <img src="https://raw.githubusercontent.com/chw3021/survivor-arena/main/assets/ui/menu_bg_simple.jpg" alt="Survivor Arena 메뉴" />
-          <span class="slide-name">Survivor Arena</span>
-        </a>
-        <a class="slide" href="https://chw3021.github.io/CompanyDefense/">
-          <img src="https://raw.githubusercontent.com/chw3021/CompanyDefense/main/docs/screenshots/title.png" alt="컴퍼니 디펜스 타이틀" />
-          <span class="slide-name">컴퍼니 디펜스</span>
-        </a>
-        <a class="slide" href="https://chw3021.github.io/choice-game/">
-          <img src="https://raw.githubusercontent.com/chw3021/choice-game/main/src/assets/art/title.jpg" alt="선택지 게임 타이틀" />
-          <span class="slide-name">선택지 게임</span>
-        </a>
-        <button type="button" class="car-btn car-prev" aria-label="이전 화면">‹</button>
-        <button type="button" class="car-btn car-next" aria-label="다음 화면">›</button>
-        <div class="dots"></div>
-      </div>
-    </section>
-    <div class="frame">
-      <main class="feed">
+        <div class="cards">
+          <a class="project rpgskills" href="/rpgskills-site/ko/">
+            <img src="https://chw3021.github.io/rpgskills-site/hero-battle.png" alt="" />
+            <div class="info">
+              <span class="genre"><svg aria-hidden="true" class="cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg> 마인크래프트 플러그인</span>
+              <h2>RPGSkills</h2>
+              <p>32개 직업과 보스 레이드로 나만의 RPG 서버를 만들어 보세요.</p>
+              <span class="action"><svg aria-hidden="true" class="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg> 사이트 열기</span>
+            </div>
+          </a>
+          <a class="project survivor-arena" href="/survivor-arena/play.html">
+            <img src="covers/arena.jpg" alt="" />
+            <div class="info">
+              <span class="genre"><svg aria-hidden="true" class="aim" viewBox="0 0 24 24"><path d="M12 1v5m0 12v5M1 12h5m12 0h5M12 3a9 9 0 1 0 .01 0M12 11v2"/></svg> 생존 슈팅</span>
+              <h2>Survivor Arena</h2>
+              <p>몰려오는 적을 피해 두 무기를 번갈아 쏘며 살아남으세요.</p>
+              <span class="action"><svg aria-hidden="true" class="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg> 바로 플레이</span>
+            </div>
+          </a>
+          <a class="project company-defense" href="/CompanyDefense/">
+            <img src="covers/developer.png" alt="" />
+            <div class="info">
+              <span class="genre"><svg aria-hidden="true" class="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg> 타워 디펜스</span>
+              <h2>컴퍼니 디펜스</h2>
+              <p>직원을 배치하고 승진시켜 몰려오는 적을 막아내세요.</p>
+              <span class="action"><svg aria-hidden="true" class="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg> 바로 플레이</span>
+            </div>
+          </a>
+          <a class="project choice-game" href="/choice-game/">
+            <img src="covers/story.jpg" alt="" />
+            <div class="info">
+              <span class="genre"><svg aria-hidden="true" class="dice" viewBox="0 0 24 24"><path d="M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3M8 8h.1M12 12h.1M16 16h.1"/></svg> 선택형 어드벤처</span>
+              <h2>거암세의 음모</h2>
+              <p>선택과 주사위 판정으로 이야기의 결말을 바꿔 보세요.</p>
+              <span class="action"><svg aria-hidden="true" class="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg> 바로 플레이</span>
+            </div>
+          </a>
+        </div>
+      </section>
+      <section id="games">
+        <h2>플레이 가이드</h2>
+        <div class="guides">
+          <a class="guide rpgskills" href="./posts/rpgskills/">
+            <svg aria-hidden="true" class="cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg><span><small>RPGSkills</small>검사 올려베기 레벨별 피해량 비교</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="guide survivor-arena" href="./posts/survivor-arena/">
+            <svg aria-hidden="true" class="aim" viewBox="0 0 24 24"><path d="M12 1v5m0 12v5M1 12h5m12 0h5M12 3a9 9 0 1 0 .01 0M12 11v2"/></svg><span><small>Survivor Arena</small>후퇴 사격과 재장전 타이밍</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="guide company-defense" href="./posts/company-defense/">
+            <svg aria-hidden="true" class="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg><span><small>컴퍼니 디펜스</small>승진 전 확인할 사거리와 적의 특성</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="guide choice-game" href="./posts/choice-game/">
+            <svg aria-hidden="true" class="dice" viewBox="0 0 24 24"><path d="M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3M8 8h.1M12 12h.1M16 16h.1"/></svg><span><small>거암세의 음모</small>주사위 판정과 성공 확률 계산법</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+      <details id="tools">
+        <summary><svg aria-hidden="true" class="cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg> RPGSkills 설치 도우미와 참고 자료 <svg aria-hidden="true" class="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
         <section class="matcher" aria-labelledby="finder-title">
-          <p class="meta">서버 운영 · RPGSkills v1.0.24</p>
+          <p class="meta">서버 운영 · RPGSkills</p>
           <h2 id="finder-title">내 서버에 맞는 설치 파일 찾기</h2>
           <p>Paper 또는 Spigot에서 <code>/version</code>을 실행하고 Minecraft 버전을 확인하세요. 플러그인 버전이나 Java 버전과는 다릅니다.</p>
           <div id="version-tool" hidden>
@@ -77,107 +106,37 @@
           <p>시작 후 <code>/plugins</code>에 RPGSkills가 보이면 게임에서 <code>/rpg class</code>를 입력해 직업 선택 창을 확인하세요. 로딩에 실패하면 콘솔에서 RPGSkills가 처음 언급된 오류와 그 아래 원인부터 확인하세요.</p>
           <a href="/rpgskills-site/ko/installation/">설치 문제 해결</a> · <a href="/rpgskills-site/ko/guides/running-a-server/">서버 운영 가이드</a> · <a href="/rpgskills-site/ko/guides/first-hour/">첫 플레이 순서</a>
         </section>
-        <a class="post" href="./posts/rpgskills/">
-          <p class="meta">RPGSkills · 전투 실험</p>
-          <h2>검사 올려베기, 10레벨에서 20레벨로 올리면 얼마나 달라질까?</h2>
-          <p>공격력 10을 기준으로 한 타와 세 타의 피해를 구하고, 예상값이 전투 기록과 다를 때 확인할 항목을 짚어 봅니다.</p>
-        </a>
-        <h2 id="games">웹 게임 공략</h2>
-        <a class="post" href="./posts/survivor-arena/">
-          <p class="meta">Survivor Arena · 액션</p>
-          <h2>후퇴하며 사격하고 재장전 시간을 버는 법</h2>
-          <p>마우스 조준과 이동을 분리하고, 두 번째 무기를 얻은 뒤 탄창을 관리하는 연습입니다.</p>
-        </a>
-        <a class="post" href="./posts/company-defense/">
-          <p class="meta">컴퍼니 디펜스 · 전략</p>
-          <h2>승진하기 전에 확인할 사거리와 적의 특성</h2>
-          <p>노트북의 보호막부터 무한 야근의 보스까지, 같은 배치가 통하지 않는 이유를 살펴봅니다.</p>
-        </a>
-        <a class="post" href="./posts/choice-game/">
-          <p class="meta">거암세의 음모 · 선택형 이야기</p>
-          <h2>판정에 필요한 주사위 눈 계산하기</h2>
-          <p>난이도와 숙련 보정이 성공 확률을 어떻게 바꾸는지 결말을 공개하지 않고 설명합니다.</p>
-        </a>
-      </main>
-      <aside class="side">
-        <section class="box">
-          <h2>운영자 안내</h2>
-          <p>개발자 chw3021이 직접 만든 플러그인과 게임의 사용법을 정리합니다. 오류를 제보할 때는 프로젝트 이름과 버전, 재현 순서를 함께 적어 주세요.</p>
-        </section>
-        <section class="box">
-          <h2>RPGSkills 참고 자료</h2>
-          <ul>
-            <li><a href="/rpgskills-site/ko/classes/">직업 32개 비교</a></li>
-            <li><a href="/rpgskills-site/ko/skills/">스킬 조작법과 연계기</a></li>
-            <li><a href="/rpgskills-site/ko/support/">명령어와 오류 제보</a></li>
-            <li><a href="/rpgskills-site/ko/updates/">변경 기록</a></li>
-          </ul>
-        </section>
-        <section class="box">
-          <h2>바로 실행</h2>
-          <ul>
-            <li><a href="https://chw3021.github.io/rpgskills-site/ko/">RPGSkills 문서</a></li>
-            <li><a href="https://chw3021.github.io/survivor-arena/play.html">Arena 플레이</a></li>
-            <li><a href="https://chw3021.github.io/CompanyDefense/">컴퍼니 디펜스</a></li>
-            <li><a href="https://chw3021.github.io/choice-game/">선택지 게임</a></li>
-          </ul>
-        </section>
-        <section class="box">
-          <h2>다른 곳</h2>
-          <ul>
-            <li><a href="https://github.com/chw3021">GitHub</a></li>
-            <li><a href="https://chw3021.github.io/rpgskills-site/ko/privacy/">개인정보 처리방침</a></li>
-          </ul>
-        </section>
-      </aside>
-    </div>
+        <div class="refs">
+          <a href="/rpgskills-site/ko/classes/">직업 비교</a>
+          <a href="/rpgskills-site/ko/skills/">스킬 조작법</a>
+          <a href="/rpgskills-site/ko/simulator/">스킬 계산기</a>
+          <a href="/rpgskills-site/ko/monsters/">몬스터 도감</a>
+          <a href="/rpgskills-site/ko/support/">오류 제보</a>
+          <a href="/rpgskills-site/ko/updates/">변경 기록</a>
+        </div>
+      </details>
+    </main>
+    <footer class="wrap">
+      <span>© chw3021</span>
+      <a href="/rpgskills-site/ko/privacy/">개인정보 처리방침</a>
+    </footer>
     <script src="./version.js"></script>
     <script>
-      const root = document.querySelector("[data-carousel]");
-      const slides = Array.from(root.querySelectorAll(".slide"));
-      const dots = root.querySelector(".dots");
-      let index = 0;
-      let timer = 0;
-
-      function show(next) {
-        index = (next + slides.length) % slides.length;
-        slides.forEach((slide, i) => {
-          slide.classList.toggle("is-on", i === index);
-          slide.inert = i !== index;
-        });
-        Array.from(dots.children).forEach((dot, i) => {
-          dot.setAttribute("aria-current", i === index ? "true" : "false");
+      const views = document.querySelector('.views');
+      const cards = document.querySelector('.cards');
+      views.hidden = false;
+      for (const button of views.children) {
+        button.addEventListener('click', () => {
+          cards.classList.toggle('rows', button === views.lastElementChild);
+          for (const item of views.children) item.setAttribute('aria-pressed', String(item === button));
         });
       }
 
-      function start() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        window.clearInterval(timer);
-        timer = window.setInterval(() => show(index + 1), 4500);
-      }
+      if (window.matchMedia('(max-width: 740px)').matches) views.lastElementChild.click();
 
-      slides.forEach((slide, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "dot";
-        dot.setAttribute("aria-label", slide.querySelector(".slide-name").textContent);
-        dot.addEventListener("click", () => {
-          show(i);
-          start();
-        });
-        dots.appendChild(dot);
-      });
-
-      root.querySelector(".car-next").addEventListener("click", () => {
-        show(index + 1);
-        start();
-      });
-      root.querySelector(".car-prev").addEventListener("click", () => {
-        show(index - 1);
-        start();
-      });
-      show(0);
-      start();
+      const tools = document.getElementById('tools');
+      document.querySelector('a[href="#tools"]').addEventListener('click', () => tools.open = true);
+      if (location.hash === '#tools' || location.hash === '#finder-title') tools.open = true;
     </script>
   </body>
 </html>
