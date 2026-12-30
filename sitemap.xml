@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://chw3021.github.io/</loc></url>
-  <url><loc>https://chw3021.github.io/posts/choice-game/</loc></url>
-  <url><loc>https://chw3021.github.io/posts/company-defense/</loc></url>
-  <url><loc>https://chw3021.github.io/posts/rpgskills/</loc></url>
-  <url><loc>https://chw3021.github.io/posts/survivor-arena/</loc></url>
+  <url><loc>https://chw3021.github.io/ko/</loc></url>
+  <url><loc>https://chw3021.github.io/en/</loc></url>
+  <url><loc>https://chw3021.github.io/ko/posts/rpgskills/</loc></url>
+  <url><loc>https://chw3021.github.io/en/posts/rpgskills/</loc></url>
+  <url><loc>https://chw3021.github.io/ko/posts/survivor-arena/</loc></url>
+  <url><loc>https://chw3021.github.io/en/posts/survivor-arena/</loc></url>
+  <url><loc>https://chw3021.github.io/ko/posts/company-defense/</loc></url>
+  <url><loc>https://chw3021.github.io/en/posts/company-defense/</loc></url>
+  <url><loc>https://chw3021.github.io/ko/posts/choice-game/</loc></url>
+  <url><loc>https://chw3021.github.io/en/posts/choice-game/</loc></url>
 </urlset>

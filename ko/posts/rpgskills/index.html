@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>검사 올려베기, 10레벨에서 20레벨로 올리면 얼마나 달라질까? | chw3021</title>
+    <meta name="description" content="RPGSkills v1.0.24의 올려베기 계수를 직접 계산하고 3타 합계와 전투 기록을 비교하는 방법입니다." />
+    <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
+    <link rel="canonical" href="https://chw3021.github.io/ko/posts/rpgskills/" />
+    <link rel="alternate" hreflang="ko" href="https://chw3021.github.io/ko/posts/rpgskills/" />
+    <link rel="alternate" hreflang="en" href="https://chw3021.github.io/en/posts/rpgskills/" />
+    <link rel="alternate" hreflang="x-default" href="https://chw3021.github.io/posts/rpgskills/" />
+    <script src="/preferences.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/home.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="/ko/"><svg viewBox="0 0 13 10" aria-hidden="true"><path d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v4h-2V7h-1v2H3V7H2v2H0V5h1V4h1zM3 5v1h2V5zm5 0v1h2V5zM2 9h2v1H2zm7 0h2v1H9z" fill-rule="evenodd"/></svg>chw3021</a>
+        <nav><a href="/ko/#projects">프로젝트</a><a href="/ko/#games">공략</a><a href="/ko/#tools">설치 도우미</a></nav>
+        <a class="github" href="https://github.com/chw3021">GitHub <svg aria-hidden="true" class="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <div class="settings"><a lang="ko" hreflang="ko" href="/ko/posts/rpgskills/" aria-current="page">한국어</a><a lang="en" hreflang="en" href="/en/posts/rpgskills/">EN</a><button hidden id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button></div>
+      </div>
+    </header>
+    <main class="wrap detail rpgskills">
+      <article>
+        <a class="back" href="/ko/#games">← 다른 공략</a>
+        <h1>검사 올려베기, 10레벨에서 20레벨로 올리면 얼마나 달라질까?</h1>
+        <p>공격력이 10인 검사가 올려베기에 포인트 10개를 더 투자하면 한 타의 예상 피해가 6.12에서 7.74로 늘어납니다. 세 타가 같은 대상에게 모두 맞는다면 증가량은 4.86입니다. 이 값은 RPGSkills v1.0.24 기본 설정에서 속성이나 대상의 방어 효과를 적용하기 전의 수치입니다.</p>
+        <h2>스킬 창에 표시된 3 × 계수 D 읽기</h2>
+        <p><a href="/rpgskills-site/ko/classes/swordman/">검사</a>로 검을 들고 웅크린 채 우클릭하면 전방을 연속으로 공격합니다. <code>/rpg skill</code>에서 올려베기에 붙은 3은 타격 횟수, D는 공격력입니다. 먼저 한 타의 계수를 구한 뒤 실제로 맞은 횟수만큼 더해야 합니다.</p>
+        <p>계산기에서 기본 공격 단계에 해당하는 키는 <code>Rising.0_45_0_036</code>입니다. 같은 Rising으로 시작하는 다른 행은 별도 단계에 쓰이므로 한꺼번에 더하지 마세요. 이 행의 계산식은 <strong>0.45 × (1 + 스킬 레벨 × 0.036)</strong>입니다.</p>
+        <table>
+          <thead><tr><th scope="col">스킬 레벨</th><th scope="col">계수</th><th scope="col">한 타</th><th scope="col">세 타</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10</th><td>0.612</td><td>6.12</td><td>18.36</td></tr>
+            <tr><th scope="row">20</th><td>0.774</td><td>7.74</td><td>23.22</td></tr>
+            <tr><th scope="row">50</th><td>1.26</td><td>12.60</td><td>37.80</td></tr>
+          </tbody>
+        </table>
+        <p>20레벨이라도 두 타만 맞으면 15.48입니다. 10레벨에서 세 타를 모두 맞힌 18.36보다 작습니다. 움직이는 적에게 피해가 낮게 나왔다면 포인트를 더 쓰기 전에 적이 마지막 타격까지 검 앞에 남아 있는지 살펴보세요.</p>
+        <p><a href="/rpgskills-site/ko/simulator/?class=swordman&amp;from=10&amp;level=20&amp;attack=10">같은 조건으로 계산기 열기</a></p>
+        <h2>서버에서 수치가 다를 때 확인하는 순서</h2>
+        <ol>
+          <li>실제로 쓸 검을 들고 <code>/rpg dam</code>으로 공격력을 확인합니다. 계산기에서 공격력 10을 그 값으로 바꾸세요.</li>
+          <li>같은 종류의 적 한 마리에게 연계기 없이 첫 동작만 사용합니다. <code>/rpg graph</code>에서 기존 기록과 섞이지 않았는지 확인하세요. <code>/rpg gclear</code>는 이전 기록을 지우므로 필요하다면 먼저 기록을 보관하세요.</li>
+          <li>장비와 파티 효과를 유지한 채 <code>/rpg element</code>로 속성 수치를 확인합니다. 비교 중에 무기나 적을 바꾸면 레벨의 영향만 분리하기 어렵습니다.</li>
+          <li>계속 차이가 나면 서버 운영자에게 <code>config.yml</code>의 <code>SkillCoefficients</code>에서 위 키를 변경했는지 문의하세요. 계산기는 서버의 설정 파일을 읽지 않습니다.</li>
+        </ol>
+        <p>다른 직업도 <a href="/rpgskills-site/ko/classes/">직업 목록</a>에서 장비와 조작을 확인한 뒤 스킬 계산기로 이동할 수 있습니다. 계산기의 ‘—’는 해당 계수만으로 피해를 추정할 수 없다는 뜻입니다.</p>
+      <p><a href="/rpgskills-site/ko/updates/">변경 기록</a> · <a href="https://github.com/chw3021/rpgskills-releases/releases">GitHub Releases</a></p>
+      </article>
+      <aside>
+        <a class="project rpgskills" href="/rpgskills-site/ko/">
+            <img src="https://chw3021.github.io/rpgskills-site/hero-battle.png" alt="" />
+            <div class="info">
+              <span class="genre"><svg aria-hidden="true" class="cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg> 마인크래프트 플러그인</span>
+              <strong>RPGSkills</strong>
+
+              <span class="action"><svg aria-hidden="true" class="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg> 사이트 열기</span>
+            </div>
+          </a>
+        <h2>다른 공략</h2>
+        <a class="guide survivor-arena" href="/ko/posts/survivor-arena/">
+            <svg aria-hidden="true" class="aim" viewBox="0 0 24 24"><path d="M12 1v5m0 12v5M1 12h5m12 0h5M12 3a9 9 0 1 0 .01 0M12 11v2"/></svg><span><small>Survivor Arena</small>후퇴 사격과 재장전 타이밍</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+<a class="guide company-defense" href="/ko/posts/company-defense/">
+            <svg aria-hidden="true" class="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg><span><small>컴퍼니 디펜스</small>승진 전 확인할 사거리와 적의 특성</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+<a class="guide choice-game" href="/ko/posts/choice-game/">
+            <svg aria-hidden="true" class="dice" viewBox="0 0 24 24"><path d="M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3M8 8h.1M12 12h.1M16 16h.1"/></svg><span><small>거암세의 음모</small>주사위 판정과 성공 확률 계산법</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+      </aside>
+    </main>
+    <footer class="wrap">
+      <span>© chw3021</span>
+      <a href="/rpgskills-site/ko/privacy/">개인정보 처리방침</a>
+    </footer>
+    </body>
+</html>

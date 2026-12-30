@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPGSkills Rising damage at levels 10 and 20 | chw3021</title>
+    <meta name="description" content="With 10 attack, ten extra points in Rising raise each hit from 6.12 to 7.74." />
+    <meta name="google-adsense-account" content="ca-pub-8908159420491951" />
+    <link rel="canonical" href="https://chw3021.github.io/en/posts/rpgskills/" />
+    <link rel="alternate" hreflang="ko" href="https://chw3021.github.io/ko/posts/rpgskills/" />
+    <link rel="alternate" hreflang="en" href="https://chw3021.github.io/en/posts/rpgskills/" />
+    <link rel="alternate" hreflang="x-default" href="https://chw3021.github.io/posts/rpgskills/" />
+    <script src="/preferences.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="/home.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="/en/"><svg viewBox="0 0 13 10" aria-hidden="true"><path d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v4h-2V7h-1v2H3V7H2v2H0V5h1V4h1zM3 5v1h2V5zm5 0v1h2V5zM2 9h2v1H2zm7 0h2v1H9z" fill-rule="evenodd"/></svg>chw3021</a>
+        <nav><a href="/en/#projects">Projects</a><a href="/en/#games">Guides</a><a href="/en/#tools">Setup</a></nav>
+        <a class="github" href="https://github.com/chw3021">GitHub <svg aria-hidden="true" class="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <div class="settings"><a lang="ko" hreflang="ko" href="/ko/posts/rpgskills/">한국어</a><a lang="en" hreflang="en" href="/en/posts/rpgskills/" aria-current="page">EN</a><button hidden id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button></div>
+      </div>
+    </header>
+    <main class="wrap detail rpgskills">
+      <article>
+        <a class="back" href="/en/#games">← More guides</a>
+        <h1>RPGSkills Rising damage at levels 10 and 20</h1>
+<p>With 10 attack, ten extra points in Rising raise each hit from 6.12 to 7.74. Land all three hits and you gain 4.86 damage before defense and elemental effects. This example uses the default v1.0.24 coefficients.</p>
+<h2>Read the three-hit multiplier</h2>
+<p>As a <a href="/rpgskills-site/classes/swordman/">SwordMan</a>, hold a sword, sneak and right-click. In <code>/rpg skill</code>, 3 counts the hits and D stands for attack. For the opening move, use only <code>Rising.0_45_0_036</code>. Other Rising entries describe separate stages.</p>
+<p>Multiply attack by <strong>0.45 × (1 + skill level × 0.036)</strong> for each hit that connects.</p>
+<table>
+          <thead><tr><th scope="col">Level</th><th scope="col">Multiplier</th><th scope="col">One hit</th><th scope="col">Three hits</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">10</th><td>0.612</td><td>6.12</td><td>18.36</td></tr>
+            <tr><th scope="row">20</th><td>0.774</td><td>7.74</td><td>23.22</td></tr>
+            <tr><th scope="row">50</th><td>1.26</td><td>12.60</td><td>37.80</td></tr>
+          </tbody>
+        </table>
+<p>Two hits at level 20 deal 15.48, less than three at level 10. Check whether the target moves out of reach before spending more points.</p>
+<p><a href="/rpgskills-site/simulator/?class=swordman&amp;from=10&amp;level=20&amp;attack=10">Try these settings in the calculator</a></p>
+<h2>Compare against a combat log</h2>
+<ol><li>Equip your sword and enter the attack from <code>/rpg dam</code>.</li><li>Use the opening move on one enemy without chaining. Check <code>/rpg graph</code> for older hits. Save any logs you need before clearing with <code>/rpg gclear</code>.</li><li>Check <code>/rpg element</code> and keep gear, party effects and enemy type constant.</li><li>Ask the operator whether <code>SkillCoefficients</code> in <code>config.yml</code> overrides Rising. The calculator cannot read server files.</li></ol>
+<p>Browse <a href="/rpgskills-site/classes/">all classes</a> for controls and equipment. A dash means the coefficient alone cannot predict damage.</p><p><a href="/rpgskills-site/updates/">Updates</a> · <a href="https://github.com/chw3021/rpgskills-releases/releases">GitHub Releases</a></p>
+      </article>
+      <aside>
+        <a class="project rpgskills" href="/rpgskills-site/">
+            <img src="https://chw3021.github.io/rpgskills-site/hero-battle.png" alt="" />
+            <div class="info">
+              <span class="genre"><svg aria-hidden="true" class="cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10"/></svg> Minecraft plugin</span>
+              <strong>RPGSkills</strong>
+
+              <span class="action"><svg aria-hidden="true" class="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg> Visit site</span>
+            </div>
+          </a>
+        <h2>More guides</h2>
+        <a class="guide survivor-arena" href="/en/posts/survivor-arena/">
+            <svg aria-hidden="true" class="aim" viewBox="0 0 24 24"><path d="M12 1v5m0 12v5M1 12h5m12 0h5M12 3a9 9 0 1 0 .01 0M12 11v2"/></svg><span><small>Survivor Arena</small>Retreating fire and reload timing</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+<a class="guide company-defense" href="/en/posts/company-defense/">
+            <svg aria-hidden="true" class="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg><span><small>Company Defense</small>Check coverage before promoting</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+<a class="guide choice-game" href="/en/posts/choice-game/">
+            <svg aria-hidden="true" class="dice" viewBox="0 0 24 24"><path d="M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3M8 8h.1M12 12h.1M16 16h.1"/></svg><span><small>The Geoamse Conspiracy</small>Calculate your odds on a dice roll</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+      </aside>
+    </main>
+    <footer class="wrap">
+      <span>© chw3021</span>
+      <a href="/rpgskills-site/privacy/">Privacy</a>
+    </footer>
+    </body>
+</html>
