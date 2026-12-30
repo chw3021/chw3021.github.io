@@ -6,14 +6,13 @@ a { text-decoration:none; color:inherit }
 a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #fff; outline-offset:3px }
 svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; flex:none }
 header { border-bottom:1px solid var(--line) }
-.bar,.logo,nav,.github,.heading,.views:not([hidden]),.genre,.action,.guide,summary,footer,.refs { display:flex; align-items:center }
+.bar,.logo,nav,.heading,.views:not([hidden]),.genre,.action,.guide,summary,footer,.refs { display:flex; align-items:center }
 .bar { height:74px; gap:54px }
 .logo { font-size:23px; font-weight:850; gap:11px; letter-spacing:-.04em }
 .logo svg { width:33px; height:28px; fill:var(--accent); stroke:none }
 nav { gap:32px }
-nav a,.github { font-size:15px; font-weight:600; color:#c1c3d3; padding:10px 0 }
-.github { margin-left:auto; gap:6px }
-nav a:hover,.github:hover,footer a:hover { color:var(--accent) }
+nav a { font-size:15px; font-weight:600; color:#c1c3d3; padding:10px 0 }
+nav a:hover,footer a:hover { color:var(--accent) }
 section,details { scroll-margin-top:24px }
 .heading { justify-content:space-between; margin:48px 0 24px }
 h1,h2,p { margin:0 }
@@ -75,7 +74,6 @@ footer { padding:40px 0; justify-content:space-between; font-size:14px; color:#a
   .bar { height:62px; gap:0; justify-content:space-between }
   .logo { font-size:19px; gap:7px }
   .logo svg { width:26px }
-  .github { display:none }
   nav { gap:15px }
   nav a { font-size:14px }
   .heading,#games { margin:28px 0 16px }
@@ -127,9 +125,9 @@ aside .guide { margin-bottom:10px; padding:14px; gap:12px; font-size:15px }
 :lang(en) { word-break:normal }
 [data-theme="light"] { color-scheme:light; --panel:#fff; --accent:#6440b9; --line:#d7dbea }
 [data-theme="light"] body { background:#f3f5fb; color:#151829 }
-[data-theme="light"] :is(nav a,.github,small,footer,.info p,.matcher p,article p,article li,.down,.arrow,button) { color:#46516a }
+[data-theme="light"] :is(nav a,small,footer,.info p,.matcher p,article p,article li,.down,.arrow,button) { color:#46516a }
 [data-theme="light"] :is(.genre,.guide svg:first-child,article a) { color:color-mix(in srgb,var(--color) 45%,black) }
-[data-theme="light"] :is(.refs a,.matcher a,nav a:hover,.github:hover) { color:var(--accent) }
+[data-theme="light"] :is(.refs a,.matcher a,nav a:hover) { color:var(--accent) }
 [data-theme="light"] :is(button[aria-pressed=true],.matched,article code,.settings a[aria-current]) { background:#e6e0ff; color:#442282 }
 [data-theme="light"] :is(td,th) { border-color:var(--line) }
 @media(max-width:940px) {
@@ -141,7 +139,6 @@ aside .guide { margin-bottom:10px; padding:14px; gap:12px; font-size:15px }
   aside strong { font-size:19px; margin:3px 0 8px }
   aside h2,aside .guide { margin:0 }
   nav { gap:16px }
-  .github { display:none }
   .bar { justify-content:space-between }
 }
 @media(max-width:740px) {
@@ -177,4 +174,177 @@ nav a[aria-current] { color:var(--accent) }
 }
 @media(min-width:741px) {
   .guides .guide:last-child { grid-column:1/-1 }
+}
+
+/* Shared support entry points */
+:root { --muted:#bfc3d6; --tint:#26243b; --field:#11131f; --edge:#494b60 }
+[data-theme="light"] { --muted:#4d5670; --tint:#ece7ff; --field:#fafbff; --edge:#a2aac2 }
+:is(a,button,input,summary,select,textarea):focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.skip { position:fixed; left:14px; top:-100px; z-index:2; padding:10px 16px; background:var(--panel) }
+.skip:focus { top:10px }
+.help-link,.primary-btn,.soft-btn,.article-help a,.answer a,#services a { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:15px; font-weight:700 }
+.help-link { margin-left:auto; padding:9px 14px; border-radius:10px; color:var(--accent); background:var(--tint); white-space:nowrap }
+.help-link:hover,.help-link[aria-current] { box-shadow:inset 0 0 0 1px var(--accent) }
+.primary-btn,.soft-btn { min-height:44px; padding:10px 18px; border-radius:10px; white-space:nowrap; font-family:inherit }
+.primary-btn { background:#bca6ff; color:#18112b }
+.primary-btn:hover { background:#cdbbff }
+.soft-btn { background:var(--panel); color:inherit; border:1px solid var(--edge) }
+.soft-btn:hover { border-color:var(--accent) }
+.assist,.help-hero { display:flex; align-items:center; border-radius:16px; border:1px solid color-mix(in srgb,var(--accent) 26%,var(--panel)); background:linear-gradient(110deg,var(--tint),var(--panel)) }
+.assist { margin:24px 0 40px; padding:16px 28px; gap:22px }
+.assist h2 { font-size:21px; margin-bottom:3px }
+.assist p,.support p { color:var(--muted); font-size:15px }
+.mascot { display:block; width:94px; height:auto }
+.assist-links { display:flex; gap:10px; margin-left:auto }
+.resources { display:grid; grid-template-columns:1.55fr 1fr; gap:32px; margin-bottom:26px }
+.resources #games { margin:0 }
+#news ul { padding:0 20px; list-style:none; border:1px solid var(--line); border-radius:14px; background:var(--panel); margin:19px 0 0 }
+#news li+li { border-top:1px solid var(--line) }
+#news a { display:block; padding:12px 0; font-weight:600; font-size:15px }
+#news span { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; font-size:13px; color:var(--accent); margin-bottom:2px }
+#news time { font-weight:500; color:var(--muted); letter-spacing:0 }
+#news a:hover,.quick a:hover,.answer a:hover,.support p a:hover,.issue-links a:hover { text-decoration:underline; text-underline-offset:4px }
+.resources .guides { gap:12px }
+.resources .guide { padding:17px 15px; gap:12px; font-size:15px }
+.article-help { border-top:1px solid var(--line); padding-top:22px; margin-top:32px; display:grid; justify-items:start; gap:6px }
+.article-help a { text-decoration:none; justify-content:flex-start }
+.article-help a:hover { text-decoration:underline }
+footer.wrap { flex-wrap:wrap; gap:20px; border-top:1px solid var(--line); margin-top:48px; padding:30px 0 42px }
+footer strong { color:var(--muted); font-size:16px }
+footer small { margin:4px 0 0; font-size:13px }
+.footlinks,.quick,.plain-links,.issue-links { display:flex; gap:8px 20px; flex-wrap:wrap }
+.footlinks a,.quick a,.issue-links a { padding:5px 0 }
+
+/* Help center */
+.breadcrumb { margin:26px 0 16px; color:var(--muted); font-size:14px; word-spacing:5px }
+.breadcrumb a:hover { color:var(--accent) }
+.help-hero { padding:32px clamp(22px,4vw,58px); justify-content:space-between; position:relative; overflow:hidden; background:radial-gradient(ellipse at 84% 100%,#946bff30,transparent 60%),linear-gradient(110deg,var(--tint),var(--panel)) }
+.help-hero>div { width:min(72%,680px) }
+.help-hero .mascot { width:23%; max-width:217px; margin-right:5% }
+.lookup { position:relative; margin:22px 0 12px }
+.support :is(input,textarea,select) { color:inherit; background:var(--field); border:1px solid var(--edge); border-radius:9px; width:100%; font:inherit; margin:0; padding:11px 12px }
+.support :is(input,textarea)::placeholder { color:var(--muted); opacity:.85 }
+.lookup svg { position:absolute; left:17px; top:calc(50% - 11px); width:22px; height:22px; color:var(--accent) }
+.lookup input { padding:14px 14px 14px 50px; font-size:17px; border-radius:12px }
+.quick { margin-top:12px; font-size:15px; font-weight:650; color:var(--accent) }
+.help-columns { margin:36px 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(340px,34%); gap:clamp(24px,3vw,46px) }
+.faq-title { display:flex; align-items:center; justify-content:space-between; gap:12px }
+#count { font-size:14px; color:var(--muted); flex:none }
+#filters:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px }
+#filters button { border:1px solid var(--line); background:var(--panel); border-radius:20px; color:var(--muted); line-height:1.45; font-family:inherit; font-size:14px; font-weight:600; padding:9px 13px }
+#filters button:hover,#filters button[aria-pressed=true] { color:var(--accent); border-color:var(--accent); background:var(--tint) }
+#answers details { margin:10px 0 }
+#answers summary { padding:16px 20px }
+#answers small { color:var(--accent); font-size:13px; margin-bottom:3px }
+#answers details[open],#answers details:hover { border-color:var(--edge) }
+.answer { padding:0 20px 20px }
+.answer p { font-size:16px; line-height:1.7 }
+.answer a { color:var(--accent); margin-top:12px }
+.contact-stack section,#about,#empty { padding:clamp(18px,2vw,28px); border:1px solid var(--line); border-radius:16px; background:var(--panel) }
+.contact-stack section+section { margin-top:20px }
+.contact-stack h2,#about h2 { display:flex; align-items:center; gap:10px; font-size:21px }
+.contact-stack h2 svg { width:23px; height:23px; color:var(--accent) }
+.contact-stack p,#about p,#empty p { margin-top:10px; line-height:1.65 }
+.warning { margin:14px 0; border-left:3px solid #f9af64; padding:10px 14px; border-radius:4px 9px 9px 4px; background:#ffc16512; font-size:14px }
+#contact label { display:block; font-size:15px; font-weight:650; margin:14px 0 6px }
+#contact textarea { resize:vertical; min-height:96px; display:block }
+#contact textarea[hidden] { display:none }
+#contact .hint,.issue-links,.plain-links,#feedback { font-size:14px }
+#contact :is(.primary-btn,.soft-btn) { width:100%; margin-top:12px }
+#contact :is(p a,.issue-links,.plain-links),#feedback { color:var(--accent) }
+#contact :is(.issue-links,#destination,#manual),#feedback:not(:empty) { margin-top:10px }
+#destination { text-align:center; overflow-wrap:anywhere; font-size:13px }
+#services a { justify-content:space-between; display:flex; border-top:1px solid var(--line); margin-top:14px; padding-top:14px }
+#services a:hover,#services svg { color:var(--accent) }
+#empty p { margin-bottom:20px }
+#empty .primary-btn { margin-left:4px }
+#about p { max-width:86ch }
+
+@media(max-width:1080px) {
+  .bar { gap:16px }
+  nav { gap:16px }
+  .resources { grid-template-columns:1.3fr 1fr; gap:20px }
+  .resources .guides { grid-template-columns:1fr }
+  .resources .guide { padding:12px 15px }
+  .assist { padding:18px; gap:14px }
+  .assist .mascot { width:78px }
+}
+@media(max-width:940px) {
+  .help-link { padding:9px 10px; font-size:14px }
+  .bar { gap:10px }
+  .bar nav { gap:12px }
+  .bar nav a { font-size:14px }
+  .settings a,#theme { padding:8px 6px }
+  .logo { font-size:20px; gap:6px }
+  .logo svg { width:27px }
+  .assist .mascot { display:none }
+  .help-columns { grid-template-columns:minmax(0,1fr) minmax(300px,38%) }
+}
+@media(max-width:780px) {
+  .bar { flex-wrap:wrap; height:auto; gap:6px; padding:10px 0 2px }
+  .bar nav { gap:5px; order:3; width:100%; justify-content:space-between }
+  .help-link { margin:0; padding:8px 10px; gap:5px }
+  .logo { font-size:19px }
+  #theme { margin-left:3px }
+  .settings { font-size:13px }
+  .resources,.help-columns { grid-template-columns:1fr; gap:26px }
+  .assist { display:grid; grid-template-columns:auto 1fr; margin:16px 0 28px; padding:18px; gap:14px }
+  .assist .mascot { display:block; width:70px }
+  .assist p { font-size:14px; margin-top:5px }
+  .assist-links { grid-column:1/-1; margin:0 }
+  .assist-links a { flex:1; padding:10px }
+  .resources h2,.faq-title h2 { font-size:22px }
+  .breadcrumb { margin:18px 0 12px }
+  .help-hero { padding:22px 18px 16px }
+  .help-hero>div { width:100% }
+  .help-hero h1 { font-size:clamp(20px,5.5vw,28px); margin-right:52px }
+  .help-hero .mascot { position:absolute; width:58px; top:15px; right:15px; margin:0 }
+  .lookup { margin:20px 0 8px }
+  .lookup input { font-size:16px; padding:12px 10px 12px 38px }
+  .lookup svg { left:11px; width:18px }
+  .quick { font-size:14px; gap:4px 16px }
+  .help-columns { margin:26px 0 }
+  #answers summary { padding:14px }
+  .answer { padding:0 14px 14px }
+  #filters:not([hidden]) { gap:6px; margin:14px 0 18px }
+  #filters button { font-size:13px; padding:8px 11px }
+  footer.wrap { margin-top:30px; gap:12px }
+}
+@media(max-width:400px) {
+  .help-link svg { display:none }
+  .bar { gap:3px }
+  .help-link { padding:8px; font-size:13px }
+  .settings { gap:0 }
+  .settings a,#theme { padding:8px 5px }
+  .logo { font-size:17px; gap:4px }
+  .logo svg { width:22px }
+  .bar nav a { font-size:13px }
+  .quick { gap:3px 12px; font-size:13px }
+  .assist { padding:14px }
+  .assist .mascot { width:52px }
+}
+@media(max-width:350px) {
+  .help-link { padding:7px 5px }
+  .bar nav a { font-size:12px }
+  .help-hero .mascot { display:none }
+  .help-hero h1 { margin-right:0 }
+  .assist-links a { padding:8px 6px; font-size:14px }
+}
+
+.related:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin:0 0 18px }
+.related a { font-weight:650; font-size:14px; padding:5px 0; color:var(--accent) }
+.related a:hover,.recovery a:hover { text-decoration:underline; text-underline-offset:4px }
+.recovery { max-width:600px; margin:10vh auto; background:var(--panel); text-align:center; padding:clamp(22px,5vw,56px); border-radius:18px; border:1px solid var(--line) }
+.recovery img { margin:0 auto 18px; width:128px }
+.recovery h1 { color:var(--accent) }
+.recovery p { margin-top:20px; font-size:19px; font-weight:650 }
+.recovery .quick { justify-content:center; margin-top:4px }
+@media(max-width:350px) {
+  .bar .logo svg { display:none }
+  .bar .logo { font-size:16px }
+  .bar .settings { font-size:12px }
+  .bar .settings a { padding-inline:4px }
+  .heading h1 { font-size:22px }
+  .heading .views button { padding:9px }
+  #empty :is(.soft-btn,.primary-btn) { margin:6px 0 0; width:100% }
 }
