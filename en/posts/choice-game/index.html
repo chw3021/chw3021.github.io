@@ -36,7 +36,21 @@
         <a class="back" href="/en/#games">← More guides</a>
         <h1>How to calculate dice odds in The Geoamse Conspiracy</h1>
 <p>Subtract your total modifier from the difficulty to find the minimum roll. With +5 training and no other modifiers, a difficulty 12 check needs a 7 or higher. That gives you 14 winning rolls on a d20, or a 70% chance of success.</p>
-<h2>Three ways to reach 12</h2>
+<section class="odds" id="odds" aria-labelledby="odds-heading">
+          <h2 id="odds-heading">Dice odds calculator</h2>
+          <p>Use this for d20 skill checks, not choices already shown as a percentage. Training +5 and a −3 condition give a total modifier of 2.</p>
+          <div id="odds-inputs" hidden>
+            <div class="odds-fields">
+              <label>Difficulty<input type="number" id="target" required step="1" min="1" max="999" value="12" /></label>
+              <label>Total modifier<input type="number" id="modifier" required step="1" min="-999" max="999" value="5" /></label>
+            </div>
+            <output for="target modifier" id="odds-result" aria-live="polite"></output>
+            <div class="rolls" aria-hidden="true"></div>
+          </div>
+          <noscript>See the worked examples in the table below.</noscript>
+        </section>
+        <script defer src="/odds.js"></script>
+        <h2>Three ways to reach 12</h2>
 <p>Roll one twenty-sided die. A tie succeeds, so subtract your total modifier from the target to get the minimum roll.</p>
 <table><thead><tr><th>Modifier</th><th>Roll</th><th>Success</th></tr></thead><tbody>
 <tr><th>None</th><td>12–20</td><td>9/20 = 45%</td></tr>
@@ -46,7 +60,9 @@
 <h2>Why the same skill gives different odds</h2>
 <p>Training applies only to the skill being tested. Health, sanity and hygiene contribute −3, −1, +1 or +3 across the bands 0–20, 21–40, 41–70 and 71–100. Going from 40 to 41 sanity improves a sanity check by two points.</p>
 <p>If a choice already displays a percentage, it includes your current modifiers. Adding training again would overestimate your chances.</p>
-<h2>Resume your story</h2>
+<h2>Why 40 to 41 matters more than 41 to 42</h2>
+        <p>Take a difficulty 12 sanity check with +5 training. At 40 sanity the total modifier is +4. You need an 8 or better, giving a 65% chance. At 41 the modifier becomes +6. Rolls of 6 and 7 now succeed, so the chance rises to 75%. At 42 you are still in the same band and the odds stay at 75%.</p>
+        <h2>Resume your story</h2>
 <p>Use the same device and browser profile to access your save. For faster checks, set text speed to instant or disable dice animations. Reset progress only to start over.</p>
 <p><a href="/choice-game/">Start the story</a> · <a href="https://github.com/chw3021/choice-game/blob/main/src/game/engine.ts">Check rules in the source</a></p>
         <div class="article-help"><strong>Need more help?</strong>

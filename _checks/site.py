@@ -68,6 +68,17 @@ for path, page in pages.items():
 faq_ids = []
 for lang in ("ko", "en"):
     prefix = "/" + lang + "/"
+    # Direct links must still work if the locale script is blocked.
+    assert prefix in pages["/"].values("href")
+    for slug in REPOS.keys() - {"site"}:
+        neutral = "/posts/" + slug + "/"
+        localized_guide = "/" + lang + neutral
+        assert localized_guide in pages["/"].values("href")
+        assert localized_guide in pages[neutral].values("href")
+        assert localized_guide in {urlsplit(link).path for link in pages[prefix].values("href", **{"class": "read-guide"})}
+    odds = pages[prefix + "posts/choice-game/"]
+    assert {"odds", "target", "modifier", "odds-inputs", "odds-result"} <= odds.ids
+    assert "/odds.js" in odds.values("src")
     support = pages[prefix + "support/"]
     assert support.values("type", id="notify-email") == ["email"]
     assert all("required" not in a for _, a in support.tags if a.get("id") == "notify-email")

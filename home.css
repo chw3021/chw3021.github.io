@@ -3,7 +3,7 @@
 body { margin:0; background:#101119; color:#f7f7fc; font:16px/1.55 "Pretendard Variable",sans-serif; word-break:keep-all; letter-spacing:-.02em }
 .wrap { width:min(92%,1232px); margin:auto }
 a { text-decoration:none; color:inherit }
-a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #fff; outline-offset:3px }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
 svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; flex:none }
 header { border-bottom:1px solid var(--line) }
 .bar,.logo,nav,.heading,.views:not([hidden]),.genre,.action,.guide,summary,footer,.refs { display:flex; align-items:center }
@@ -67,7 +67,7 @@ footer { padding:40px 0; justify-content:space-between; font-size:14px; color:#a
 .cards.rows { grid-template-columns:1fr }
 .rows .project { flex-direction:row }
 .rows img { width:20%; aspect-ratio:auto; height:140px; align-self:center }
-.rows .info { display:grid; grid-template-columns:1fr 170px; column-gap:20px; align-items:center }
+.rows .info { display:grid; grid-template-columns:minmax(0,1fr) 184px; column-gap:20px; align-items:center }
 .rows .action { grid-area:1/2/4; margin:0 }
 .rows .info p { margin:0 }
 @media(max-width:740px) {
@@ -84,7 +84,7 @@ footer { padding:40px 0; justify-content:space-between; font-size:14px; color:#a
   .rows .info { display:flex; align-items:stretch; gap:8px }
   .rows img { width:33%; height:136px }
   .rows .info h2 { margin:0 }
-  .rows .info p { display:none }
+  .rows .info p { display:block; font-size:14px; line-height:1.5 }
   .genre { font-size:13px }
   .guide,summary { padding:15px; font-size:15px }
   table { font-size:13px }
@@ -348,3 +348,72 @@ footer small { margin:4px 0 0; font-size:13px }
   .heading .views button { padding:9px }
   #empty :is(.soft-btn,.primary-btn) { margin:6px 0 0; width:100% }
 }
+
+/* Give each project separate, keyboard-accessible paths to the game and guide. */
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.byline { color:var(--muted); margin:-8px 0 22px; max-width:75ch; line-height:1.65 }
+.cards .project { position:relative; min-width:0; isolation:isolate }
+.cards .action::after { content:""; position:absolute; inset:0 }
+.cards .project:hover .action { filter:none }
+.cards .project .action:hover { background:color-mix(in srgb,var(--color) 86%,white) }
+.cards .info { min-width:0; overflow-wrap:anywhere }
+.cards .info p { line-height:1.55; margin-bottom:18px }
+.read-guide { position:relative; z-index:1; display:block; color:var(--accent); text-align:center; font-size:14px; font-weight:700; padding:12px 0 6px; line-height:1.45; min-height:40px }
+.read-guide:hover,.entry a:hover { text-decoration:underline; text-underline-offset:4px }
+#about p a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
+#about h3 { margin:24px 0 4px }
+[data-theme="light"] article dd { color:var(--muted) }
+@media(min-width:741px) {
+  .cards.rows .info { grid-template-rows:auto auto auto; row-gap:3px }
+  .cards.rows .info p { margin:0; grid-area:3/1; max-width:68ch }
+  .rows .info h2 { margin:0 }
+  .rows .action { grid-area:1/2/3; align-self:end }
+  .rows .read-guide { grid-area:3/2; align-self:start }
+}
+@media(max-width:740px) {
+  .byline { font-size:14px; margin:0 0 16px }
+  .cards.rows .info p { margin:0 }
+  .rows .read-guide { padding:8px 0; min-height:36px }
+  .rows .project img { align-self:stretch; height:auto; object-fit:cover; min-width:0; width:30% }
+  .rows .company-defense img { object-fit:contain }
+  .cards .action { font-size:14px; min-height:42px }
+}
+
+/* Language-neutral entry pages also work without the locale script. */
+.entry { max-width:1000px; margin-block:clamp(22px,5vw,64px); overflow-wrap:anywhere }
+.entry h1 { margin:28px 0; text-wrap:balance }
+.entry h1 span { display:block; font-size:.65em; color:var(--muted); margin-top:6px }
+.entry-links { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; margin:18px 0 }
+.entry-links strong { font-size:22px; margin-right:auto }
+.entry a { color:var(--accent); font-weight:650; padding-block:8px; display:inline-block }
+.opening { display:grid; grid-template-columns:18% 1fr 1fr; gap:24px; align-items:center; border-top:1px solid var(--line); padding-block:24px }
+.opening img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:12px }
+.opening h2 { font-size:20px; margin-bottom:6px }
+.opening p { color:var(--muted); line-height:1.6 }
+@media(max-width:740px) {
+  .opening { grid-template-columns:1fr; gap:12px }
+  .opening img { aspect-ratio:3 }
+  .entry-links { font-size:14px; gap:5px 12px }
+}
+
+/* Worked examples are readable without scripting. */
+.lane-grid :is(td,th:not([scope])) { width:13%; text-align:center; font-variant-numeric:tabular-nums }
+.lane-grid td { font-weight:750; font-size:1.25em }
+.worked { border-color:var(--edge) }
+.worked summary { color:var(--accent); justify-content:space-between }
+.worked summary::after { content:"+"; font-size:20px }
+.worked[open] summary::after { content:"−" }
+.worked p { padding:0 20px 16px; margin:0 }
+.odds { background:var(--field); border:1px solid var(--line); padding:clamp(14px,3vw,26px); border-radius:14px; margin-top:24px; line-height:1.55 }
+.odds h2 { margin:0; font-size:1.18em }
+.odds p { font-size:15px }
+.odds-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.odds-fields label { font-weight:650; font-size:15px }
+.odds-fields input { display:block; min-width:0; background:var(--panel); color:inherit; margin-top:5px; font-size:16px; padding:10px; border-color:var(--edge) }
+.odds input:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.odds output { display:block; color:var(--accent); font-weight:750; margin:16px 0 8px; font-variant-numeric:tabular-nums }
+.rolls:not([hidden]) { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px }
+.rolls span { text-align:center; border-radius:5px; color:var(--muted); background:var(--panel); padding:5px 0; font-size:14px }
+.rolls .success { background:var(--accent); color:#101119; font-weight:750 }
+[data-theme="light"] .rolls .success { color:white }
+@media(max-width:475px) { .rolls:not([hidden]) { grid-template-columns:repeat(5,minmax(0,1fr)) } }
